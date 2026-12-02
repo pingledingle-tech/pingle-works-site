@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pingle Works overview</title>
+<!-- Pingle Works - Pingle. Living overview of the system: decided, open, games, status and ideas.
+     Source of truth is git (products/worker/DESIGN.md, STATUS.md, IDEAS.md). Update this page when they change. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly work-yard notice board, clear and practical.
+   IDEA: the wooden board at the stable where jobs, rules and news are pinned.
+   PICTURE: the value flow drawn as a yard map; a live radar for the hunt.
+   COLOUR and TYPE: dark oak band, white notes, carrot orange accent, Ponifia purple; Zilla Slab + Inter.
+   LAYOUT: one oak header with tabs, white note cards below, one view per tab. */
+:root{color-scheme:light dark;
+--bg:light-dark(#efe9e1,#1a1410);--note:light-dark(#ffffff,#2a211b);--ink:light-dark(#2a1d14,#f1e9e0);--mute:light-dark(#6d5d50,#b8a898);
+--oak:light-dark(#4e3220,#2b1b11);--oak2:light-dark(#6b4630,#3d2717);--line:light-dark(#d9cfc4,#4a3a2e);
+--car:#e2702a;--carbg:light-dark(#fde9dc,#4a2510);--carink:light-dark(#8a3a0c,#ffd2b3);
+--pon:light-dark(#5a4ab8,#b6abf2);--ponbg:light-dark(#eeebfd,#2e2758);
+--ok:light-dark(#2f7a3c,#8fd19b);--okbg:light-dark(#e3f3e5,#1f3a24);
+--open:light-dark(#8a5a00,#ffcf7a);--openbg:light-dark(#fff1d4,#45330f);
+--idea:light-dark(#4a5560,#c4ced8);--ideabg:light-dark(#eaeef2,#2a3138)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--oak);color:#f6ede3;padding:28px max(5vw,16px) 0}
+header h1{font:700 clamp(32px,6vw,48px)/1.05 "Zilla Slab",Georgia,serif;margin:0}
+header p{margin:6px 0 18px;color:#e2d3c4;max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:#f6ede3;text-decoration:none;padding:10px 14px;border-radius:8px 8px 0 0;background:var(--oak2);min-height:44px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--bg);color:var(--ink);font-weight:600}
+nav a:focus-visible{outline:2px solid var(--car);outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding:28px max(4vw,16px) 56px}
+section[hidden]{display:none}
+h2{font:700 28px/1.15 "Zilla Slab",Georgia,serif;margin:0 0 8px}
+h3{font:600 20px/1.2 "Zilla Slab",Georgia,serif;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.note{background:var(--note);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.grid .note{margin:0}
+.fig{position:relative}.fig svg{width:100%;height:auto;display:block}
+svg text{font-family:Inter,system-ui,sans-serif}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap;margin:0 6px 4px 0}
+.d{background:var(--okbg);color:var(--ok)}.o{background:var(--openbg);color:var(--open)}.i{background:var(--ideabg);color:var(--idea)}.t{background:var(--carbg);color:var(--carink)}.p{background:var(--ponbg);color:var(--pon)}
+ul{margin:6px 0 0;padding-left:20px}li{margin:3px 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.small{font-size:14px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){#sweep{animation:spin 3s linear infinite;transform-origin:150px 150px}@keyframes spin{to{transform:rotate(360deg)}}#blip{animation:blink 1.2s ease-in-out infinite}@keyframes blink{50%{opacity:.25}}}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:0 16px 32px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+<h1>Pingle Works</h1>
+<p>A work and trade game for Second Life. Players work at stations, get real items, sell them for PingleCoin and bank both in Ponifia. This page shows what is decided, what is open, and what is only an idea.</p>
+<nav id="nav">
+<a href="#overview">Overview</a><a href="#parts">Parts</a><a href="#games">Games</a><a href="#status">Status</a><a href="#decisions">Decided and open</a><a href="#ideas">Ideas</a>
+</nav>
+</header>
+<main>
+<div class="legend"><span class="pill d">Decided</span><span class="pill o">Open</span><span class="pill i">Idea</span><span class="pill t">Tested in SL</span><span class="pill p">Add-on</span></div>
+
+<section id="overview">
+<h2>How value flows</h2>
+<p class="lead">Work gives goods. Goods sold in a shop give PingleCoin (PC). The ATM moves goods and PC into Ponifia, which works on every sim. Points count work in the background and keep the economy in balance.</p>
+<div class="note fig">
+<svg viewBox="0 0 760 470" role="img" aria-label="Station gives a physical item. The shop buys it for PingleCoin, kept in the Works Server. The ATM moves items and PingleCoin to Ponifia. AnaFin and Ponifia link are add-ons.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs>
+<g font-size="15">
+<rect x="260" y="20" width="240" height="60" rx="10" fill="var(--carbg)" stroke="var(--car)"/><text x="380" y="45" text-anchor="middle" font-weight="600" fill="var(--carink)">Works Station</text><text x="380" y="66" text-anchor="middle" font-size="13" fill="var(--carink)">The player works</text>
+<rect x="540" y="20" width="190" height="60" rx="10" fill="none" stroke="var(--mute)" stroke-dasharray="5 4"/><text x="635" y="45" text-anchor="middle" font-weight="600" fill="var(--ink)">Points</text><text x="635" y="66" text-anchor="middle" font-size="13" fill="var(--mute)">Hidden count, weighting</text>
+<line x1="502" y1="50" x2="538" y2="50" stroke="var(--mute)" stroke-dasharray="3 3"/>
+<rect x="240" y="120" width="280" height="60" rx="10" fill="var(--carbg)" stroke="var(--car)"/><text x="380" y="145" text-anchor="middle" font-weight="600" fill="var(--carink)">Physical item</text><text x="380" y="166" text-anchor="middle" font-size="13" fill="var(--carink)">Carrot, stone, gold, gems</text>
+<line x1="380" y1="80" x2="380" y2="116" stroke="var(--mute)" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="60" y="230" width="250" height="60" rx="10" fill="var(--carbg)" stroke="var(--car)"/><text x="185" y="255" text-anchor="middle" font-weight="600" fill="var(--carink)">Works Shop</text><text x="185" y="276" text-anchor="middle" font-size="13" fill="var(--carink)">Sell items for PC</text>
+<rect x="450" y="230" width="250" height="60" rx="10" fill="var(--carbg)" stroke="var(--car)"/><text x="575" y="255" text-anchor="middle" font-weight="600" fill="var(--carink)">Works ATM</text><text x="575" y="276" text-anchor="middle" font-size="13" fill="var(--carink)">In and out of Ponifia</text>
+<path d="M320 180V205H185V226" fill="none" stroke="var(--mute)" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M440 180V205H575V226" fill="none" stroke="var(--mute)" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="60" y="340" width="250" height="60" rx="10" fill="var(--note)" stroke="var(--mute)"/><text x="185" y="365" text-anchor="middle" font-weight="600" fill="var(--ink)">Works Server</text><text x="185" y="386" text-anchor="middle" font-size="13" fill="var(--mute)">PC earned, debt, points</text>
+<line x1="185" y1="290" x2="185" y2="336" stroke="var(--mute)" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M310 370H380V260H446" fill="none" stroke="var(--mute)" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="450" y="340" width="250" height="60" rx="10" fill="var(--ponbg)" stroke="var(--pon)"/><text x="575" y="365" text-anchor="middle" font-weight="600" fill="var(--pon)">Ponifia</text><text x="575" y="386" text-anchor="middle" font-size="13" fill="var(--pon)">Works on every sim</text>
+<line x1="575" y1="290" x2="575" y2="336" stroke="var(--mute)" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="60" y="420" width="250" height="40" rx="10" fill="var(--ponbg)" stroke="var(--pon)" stroke-dasharray="5 4"/><text x="185" y="445" text-anchor="middle" font-size="13" fill="var(--pon)">AnaFin add-on: real L$ penalties</text>
+<line x1="185" y1="400" x2="185" y2="418" stroke="var(--pon)" stroke-dasharray="3 3"/>
+<rect x="450" y="420" width="250" height="40" rx="10" fill="var(--ponbg)" stroke="var(--pon)" stroke-dasharray="5 4"/><text x="575" y="445" text-anchor="middle" font-size="13" fill="var(--pon)">Ponifia link add-on</text>
+</g></svg>
+</div>
+<div class="grid">
+<div class="note"><span class="pill d">Decided</span><h3>One item, one place</h3><p>An item is either a physical object in SL or a number in Ponifia, never both. PC moved to Ponifia is taken off the Works Server.</p></div>
+<div class="note"><span class="pill d">Decided</span><h3>Few Ponifia calls</h3><p>Only the Works Server talks to Ponifia, through the Ponifia bridge. One call per ATM choice, no polling, a daily cap. Normal work costs zero calls.</p></div>
+<div class="note"><span class="pill p">Add-on</span><h3>AnaFin</h3><p>Penalties can pay real L$ through AnaFin, using bridge scripts only. Works menus never mention AnaFin. AnaFin belongs to its own owner; a buyer may not have it.</p></div>
+<div class="note"><span class="pill o">Open</span><h3>Prices and value</h3><p>Prices in PC and the value of PC are set after testing how many goods a player gets per hour.</p></div>
+</div>
+
+<h2 style="margin-top:28px">The ATM</h2>
+<p class="lead">The ATM asks the Works Server; it never calls Ponifia itself.</p>
+<div class="grid">
+<div class="note"><h3>Deposit item</h3><p>The item is deleted, +1 in Ponifia.</p></div>
+<div class="note"><h3>Deposit PingleCoin</h3><p>Taken off the server, added in Ponifia.</p></div>
+<div class="note"><h3>Withdraw item</h3><p>−1 in Ponifia first, then a new item is given.</p></div>
+<div class="note"><h3>Balance</h3><p>What the player holds in Ponifia.</p></div>
+</div>
+<p class="small">Menu buttons are a draft. <span class="pill o">Open</span> Can PC go from Ponifia back to the server?</p>
+
+<h2 style="margin-top:28px">The shop</h2>
+<p class="lead">Where goods become PingleCoin. It builds on the buyer station from the Goods experiment.</p>
+<div class="grid">
+<div class="note"><h3>Sell</h3><p>Rez an item near the shop. It checks the creator and the price list, the item deletes itself, then the server pays PC once.</p></div>
+<div class="note"><h3>Buy</h3><p>Pay PC, get an item.</p></div>
+</div>
+</section>
+
+<section id="parts" hidden>
+<h2>The parts</h2>
+<p class="lead">Every object, what it does, and how far it has come.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>What it does</th><th>State</th></tr></thead><tbody id="partsRows"></tbody></table></div>
+<h2 style="margin-top:28px">Resources in Ponifia</h2>
+<p>Carrot, Golden Nugget, Stone, Diamond, Emerald, Ruby, Sapphire and PingleCoin. <span class="pill o">Open</span> Fish and apples are not resources yet. No stirrups.</p>
+<h2 style="margin-top:28px">Mesh</h2>
+<p>Set 1 and 2 items, the Works Server, a carrot field row and the Worker Bucket are made. Gold nugget and bucket approved by the owner in SL. Next: the other tools, wood for handles, then upload and real land impact on the test grid.</p>
+</section>
+
+<section id="games" hidden>
+<h2>Games</h2>
+<p class="lead">Game modes on top of the work loop.</p>
+<div class="grid">
+<div class="note fig">
+<span class="pill d">Built</span><span class="pill o">Not tested in SL</span>
+<h3>Blind treasure hunt</h3>
+<svg viewBox="0 0 300 300" role="img" aria-label="Radar: a green circle with rings, a sweeping line and an arrow pointing toward the nearest hidden spot.">
+<circle cx="150" cy="150" r="140" fill="#0a1e14" stroke="#3cc86e" stroke-width="5"/>
+<circle cx="150" cy="150" r="90" fill="none" stroke="#2a7a48" stroke-width="2"/><circle cx="150" cy="150" r="45" fill="none" stroke="#2a7a48" stroke-width="2"/>
+<line x1="150" y1="14" x2="150" y2="286" stroke="#2a7a48"/><line x1="14" y1="150" x2="286" y2="150" stroke="#2a7a48"/>
+<g id="sweep"><path d="M150 150L150 12A138 138 0 0 1 247 52Z" fill="#3cc86e" opacity=".18"/></g>
+<g transform="rotate(38 150 150)"><polygon points="150,30 190,100 162,90 162,170 138,170 138,90 110,100" fill="#78ff98"/></g>
+<circle id="blip" cx="222" cy="58" r="7" fill="#ffd166"/>
+<circle cx="150" cy="150" r="8" fill="#78ff98"/>
+</svg>
+<p>Spots are hidden around the area. Players are blinded (RLV, or AnaVision) and steer by a radar arrow that points to the nearest spot, with a beep that speeds up when close. The first valid Dig wins the spot. No find can cost points. Every blindness has a guaranteed release.</p>
+</div>
+<div class="note">
+<span class="pill d">Built</span><span class="pill o">Not tested in SL</span>
+<h3>Fishing</h3>
+<svg viewBox="0 0 300 150" role="img" aria-label="A float on water dips; the player must press Pull within 3 seconds.">
+<rect x="0" y="90" width="300" height="60" fill="#3d7fb0" opacity=".35"/>
+<path d="M0 90Q37 82 75 90T150 90T225 90T300 90" fill="none" stroke="#3d7fb0" stroke-width="2"/>
+<line x1="40" y1="10" x2="150" y2="78" stroke="var(--mute)" stroke-width="1.5"/>
+<circle cx="150" cy="86" r="9" fill="#e2702a"/><rect x="146" y="70" width="8" height="10" fill="#fff" stroke="#e2702a"/>
+<rect x="200" y="20" width="80" height="36" rx="8" fill="var(--car)"/><text x="240" y="44" text-anchor="middle" font-weight="600" fill="#fff">Pull!</text>
+</svg>
+<p>Wear the Worker Fishing Rod and stand at the pond. After a random wait a fish bites, and you must press Pull! within 3 seconds. Catches come from a weighted list.</p>
+</div>
+<div class="note">
+<span class="pill o">Early ideas</span>
+<h3>Tall Tales treasure hunt</h3>
+<p>A story hunt at Tall Tales Stable (Meadows, Pike, Stoat Island) with two factions, Ponisai and Ponifia. The hook: Pingle vanished after opening her new mansion for charity; the hunt is about what she left behind. Points go to each player, more for doing things together. Clues at fixed places first.</p>
+<p class="small"><span class="pill o">Open</span> Does it build on the blind hunt scripts? Does a find give points or an item?</p>
+</div>
+<div class="note">
+<span class="pill d">Agreed direction</span><span class="pill o">Not built</span>
+<h3>Wildcard</h3>
+<p>Three identical hidden cards and a countdown. All three are penalties. Pick one, or all three apply when time runs out. Entry costs 50 PC to the Dom. Dark purple card, gold border, Roman numerals.</p>
+<p class="small"><span class="pill o">Open</span> Outcomes, odds, timing and who sets them.</p>
+</div>
+<div class="note">
+<span class="pill d">Built</span><span class="pill t">Tested in SL</span>
+<h3>Scoreboard</h3>
+<p>A wooden board with burned letters shows the top players. It can also show the admin HUD's pages.</p>
+</div>
+<div class="note">
+<span class="pill d">Built</span><span class="pill t">Tested in SL</span>
+<h3>Water round</h3>
+<p>Collect water at the well with the Worker Bucket and deliver it. <span class="pill o">Open</span> Rewards wait for a talk with the water system owner.</p>
+</div>
+</div>
+</section>
+
+<section id="status" hidden>
+<h2>Status</h2>
+<p class="lead">Three levels, never mixed: built, tested in the sandbox, verified in SL.</p>
+<div class="grid">
+<div class="note"><h3>Working on</h3><ul id="working"></ul></div>
+<div class="note"><h3>Test next in SL</h3><ol id="next" style="padding-left:20px;margin:6px 0 0"></ol></div>
+</div>
+<div class="note"><h3>Tested in SL</h3><ul id="tested"></ul></div>
+<div class="note"><h3>Open findings</h3><div class="scroll"><table class="stack"><thead><tr><th>Found</th><th>What</th><th>State</th></tr></thead><tbody id="findings"></tbody></table></div></div>
+</section>
+
+<section id="decisions" hidden>
+<h2>Decided and open</h2>
+<p class="lead">What the owner has decided, what is still open, and what must be checked in SL.</p>
+<div class="note"><span class="pill d">Decided</span><ul id="decided"></ul></div>
+<div class="note"><span class="pill o">Open</span><div id="open"></div></div>
+<div class="note"><span class="pill t">Check in SL</span><ul id="checks"></ul></div>
+</section>
+
+<section id="ideas" hidden>
+<h2>Ideas</h2>
+<p class="lead">Nothing here is decided or built. When an idea is chosen it moves to Status.</p>
+<div class="grid" id="ideaGrid"></div>
+</section>
+</main>
+<footer>Updated 2 Dec 2026 by Pingle. Source: the project's git (DESIGN, STATUS and IDEAS).</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st=s=>{const m={t:['t','Tested in SL'],b:['d','Built'],o:['o','Draft'],x:['i','Idea'],p:['p','Add-on']};return s.split(' ').map(k=>`<span class="pill ${m[k][0]}">${m[k][1]}</span>`).join('')};
+const parts=[
+['Works Server','Ledger: register, PC, debt, repay, transfer. Station types, weighting, prices finished work. Journal so nothing is paid twice.','b t'],
+['Works Station','Finds the server by itself, gets its type (dig, mine, harvest, fish), checks tool and distance, plays the animation.','b t'],
+['Works HUD (player)','Points, debt, progress bar, status icons. Register, Repay, Transfer, Lock, Tools, Cancel job.','b t'],
+['Admin HUD','Station types, stations, points and penalty settings, all from menus. No notecards.','b t'],
+['Scoreboard','Top players in burned letters; admin screen mode.','b t'],
+['Worker Bucket','Carries water; full and empty.','b t'],
+['Water station (old)','Collect and deliver water. Will move to the new station system after the talk with the water system owner.','b t'],
+['Hunt object and radar HUD','Blind treasure hunt.','b'],
+['Station Updater','Updates the scripts in all stations from one box.','o'],
+['Goods','Stations give real items; a buyer station buys them back. Becomes the shop.','o'],
+['Ponifia bridge','The only script that talks to Ponifia. Licence in a notecard, daily cap, no retries.','o p'],
+['Works Shop','Sell and buy items for PC.','x'],
+['Works ATM','Items and PC in and out of Ponifia.','x'],
+['Feed station','Ponies eat carrots: a drain for the economy.','x'],
+['Gimp HUD','The owner\'s own HUD in black latex, red and chrome.','b']];
+document.getElementById('partsRows').innerHTML=parts.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td><td>${st(p[2])}</td></tr>`).join('');
+
+const working=['Economy: Ponifia licence and our own resources received. Direction decided 2 Dec; the plan text is being rewritten. Next: an architecture review, then one read-only call with the real licence.','Mesh: the owner looks at the remaining tools and finds wood textures; then upload and land impact.'];
+const next=['Swap in the current station scripts and test the menu changes (Close and Back everywhere).','Version 2 stations, fishing and the harvest station.','All HUD looks and their buttons.','Treasure hunt with RLV and with AnaVision.','AnaFin buttons, RLV lock and penalty through AnaFin.','Expired job, transfer to a second avatar, server stopped during a delivery.','Goods experiment.','Station Updater in one test station.'];
+const tested=['29 Nov: server ledger, register, water collect and deliver, dig and mine with the right tool, bucket, debt and repay, reset keeps balances.','30 Nov: the built Works HUD, all 33 prims and every button.','30 Nov: admin HUD types and stations pages.','1 Dec: scoreboard with names and points, ON/OFF, admin screen mode.','1 Dec: admin HUD new type, edit, points and penalty.','1 Dec: SL sends the licence header to Ponifia (fake key refused).','1 Dec: a serial number survives take, rez, reset, copy and a new owner.','1 Dec: Ponifia bridge refuses with no notecard, a fake licence, and over the daily cap.'];
+const findings=[['29 Nov SL','AO and outfit from a second avatar ended up on the owner during a test. Seen once.','Cause unknown'],['29 Nov SL','Hover text often not visible in the owner\'s viewer.','Design or bug, later'],['30 Nov SL','Cancel job with no job says "Job cancelled."','Fixed in code, not tested'],['30 Nov SL','Register when already registered only says "OK".','Open'],['30 Nov SL','Admin HUD panel has a large empty area.','Owner to decide'],['30 Nov review','A lucky find can outweigh the work.','Owner to decide'],['30 Nov review','Transfer format is hard to type.','Idea: ask step by step'],['1 Dec sandbox','Treasure hunt Stop gives no answer when no round runs.','Open']];
+const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+document.getElementById('working').innerHTML=li(working);
+document.getElementById('next').innerHTML=li(next);
+document.getElementById('tested').innerHTML=li(tested);
+document.getElementById('findings').innerHTML=findings.map(f=>`<tr><td style="white-space:nowrap">${esc(f[0])}</td><td>${esc(f[1])}</td><td>${esc(f[2])}</td></tr>`).join('');
+
+const decided=['The system is called Pingle Works. It may be sold; Ponifia and AnaFin are add-ons.','Physical goods in SL are the whole point.','Stations give only goods. PC comes from selling goods in a shop.','PC goes into Ponifia: earned in the server, moved at an ATM.','Both ATMs and shops. A kind of global economy through Ponifia.','Points are a hidden count for weighting, to avoid inflation. May be visible while weights are set.','Only the Works Server talks to Ponifia. Few calls, no polling. The licence key never goes in git or chat.','Work pays clearly more than luck. The pace stays low.','Setup without notecards: admin HUD, stations that register themselves.','Textures small: atlases and small tiles, for players on weak computers.','Feeding ponies is a drain for carrots.','Penalties pay real L$ through AnaFin, through bridge scripts; Works menus never mention AnaFin.','Every RLV restriction has a working release.'];
+document.getElementById('decided').innerHTML=li(decided);
+const open=[
+['Economy',['Serial numbers on items, or the Goods approach (no-copy, creator check, item deletes itself)?','Prices in PC, and the value of PC.','Can PC go from Ponifia back to the server?','Does a treasure-hunt find give points or an item?','When a sub sells, does the PC go to the sub or the Dom?','Fish and apples: ask Ponifia for them, or keep them in SL only?','Do shop sales count toward the 500 points goal?','Minus points as punishment: how, and which settings?','Weights global, or per person?','Daily cap on points: on or off?','Daily cap on Ponifia calls: which number does the Ponifia owner want?']],
+['Game rules',['After a release, do PC debt and penalty tasks stay?','Who may assign penalties besides the Dom?','Can existing PC pay a penalty?','Deadlines: calendar time, online time or none?','Wildcard outcomes, odds and timing.','XP: how it is counted, and levels.','Who manages the game\'s group account?','Can a sub refuse a task?','How hard is carrying: RLV walking, a time limit, or both?','Does a failed AFK check give only a money penalty, or also work?','Who may see transaction history, and for how long?']],
+['Technical',['Can one server hold enough players and history? Load test.','Experience storage for cross-region state?','SL group roles and game roles together.','Can an outside maid system report a finished job?','Which land allows rezzing, and where to test first?','Forced teleport to a penalty job: RLV or an Experience?']],
+['With others',['The smallest useful AnaFin test.','What an AnaVision link should do.','Water rewards: talk with the water system owner.']]];
+document.getElementById('open').innerHTML=open.map(g=>`<details><summary>${esc(g[0])} (${g[1].length})</summary><ul>${li(g[1])}</ul></details>`).join('');
+document.getElementById('checks').innerHTML=li(['One read-only call with the real Ponifia licence.','Goods: items are no-copy for the player; a fake item is refused.','Station Updater: remote script loading into a test station.','Treasure hunt radar: an unset key check works.']);
+
+const ideas=[
+['Economy',['Inflation brake: fewer or poorer goods when someone farms a lot.','Minus points as punishment.','Crates: one object that holds a count of goods.','Shop sounds and a server whistle on sales.']],
+['Bottles and spills',['Fill by touching left and right.','Checkpoints on the route; spills leave a puddle to wipe.','Deposit return for empty bottles.']],
+['Mining',['The Gilded Shaft: pay PC to open a gold vein.','The Forewoman\'s Cut: she keeps your first diamond. "Found by you. Owned by me."','The Bankruptcy Bucket: carry water to earn your way back.']],
+['New tasks',['Process: press juice, fill bottles, bale hay.','Care: feed, brush, fill troughs.','Cleaning: sweep, muck out, sort.','Beer brewing at one tank.','Harvesters and pony-cart transporters.']],
+['Server',['Comes alive with steam sounds.','Overheats; a worker carries water to cool it.','Status lamp: amber running, red error.']],
+['Dom play',['Dom HUD with an overview of subs.','Wheel of fate filled by the Dom.','Daily task board with risk ratings.','The Dom adds an extra rule for the day.','Weekly summary to the Dom.','Remote HUD lock, green to red.']],
+['Progress and fun',['Badges and titles: "First spill".','Danger zone with a wobbling walk.','Task chains: a mistake restarts the part.','Penalty jobs with teleport.','Rent a compass or minimap in the HUD.']],
+['Sound',['Short sound for each job.','Plop on a bite, clonk for the old boot, chime for the goldfish.','Sound on/off and volume, low by default.']]];
+document.getElementById('ideaGrid').innerHTML=ideas.map(g=>`<div class="note"><span class="pill i">Idea</span><h3>${esc(g[0])}</h3><ul>${li(g[1])}</ul></div>`).join('');
+
+const views=['overview','parts','games','status','decisions','ideas'];
+const show=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'overview';for(const id of views)document.getElementById(id).hidden=id!==v;for(const a of document.querySelectorAll('#nav a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}};
+window.addEventListener('hashchange',()=>{show();window.scrollTo(0,0)});
+show();
+}
+</script>
+</body>
+</html>
