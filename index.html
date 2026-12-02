@@ -182,7 +182,7 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:0 16px 32px}
 <div class="note">
 <span class="pill d">Built</span><span class="pill t">Tested in SL</span>
 <h3>Water round</h3>
-<p>Collect water at the well with the Worker Bucket and deliver it. <span class="pill o">Open</span> Rewards wait for a talk with Mara, who runs the water system.</p>
+<p>Collect water at the well with the Worker Bucket and deliver it. <span class="pill o">Open</span> Troughs: not now, maybe later (owned by Molly and Magic). Waiting for Mara's open-source water tower system (end of week): our own copy with our own key, linked to Ponifia through her middle layer.</p>
 </div>
 </div>
 </section>
@@ -213,7 +213,7 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:0 16px 32px}
 <div class="note"><h3>Pingle</h3><p>Makes Pingle Works: scripts, mesh, design and testing.</p></div>
 <div class="note"><span class="pill p">Ponifia</span><h3>Tricky</h3><p>Made Ponifia, the web bank where goods and PingleCoin are kept. Decides the licence, the resources and how many calls are allowed.</p></div>
 <div class="note"><span class="pill p">AnaFin, AnaVision</span><h3>Ana</h3><p>Made AnaFin (real L$ penalties) and AnaVision (blinding in the treasure hunt). Both are hers; Pingle Works only links to them.</p></div>
-<div class="note"><h3>Mara</h3><p>Runs the water system at the stables. Water rewards wait for a talk with her.</p></div>
+<div class="note"><h3>Mara</h3><p>Runs the water system at the stables. Will release her water tower system as open source; we use our own copy and key.</p></div>
 <div class="note"><span class="pill i">Ideas</span><h3>Mia</h3><p>Ideas for the economy: a prison that exports goods, bank prims on each sim, and bankers who carry them between sims.</p></div>
 </div>
 </section>
@@ -237,7 +237,7 @@ const parts=[
 ['Admin HUD','Station types, stations, points and penalty settings, all from menus. No notecards.','b t'],
 ['Scoreboard','Top players in burned letters; admin screen mode.','b t'],
 ['Worker Bucket','Carries water; full and empty.','b t'],
-['Water station (old)','Collect and deliver water. Will move to the new station system after the talk with Mara, who runs the water system.','b t'],
+['Water station (old)','Collect and deliver water. Will be replaced by our own water tower built from Mara\'s open-source system.','b t'],
 ['Hunt object and radar HUD','Blind treasure hunt.','b'],
 ['Station Updater','Updates the scripts in all stations from one box.','o'],
 ['Goods','Stations give real items; a buyer station buys them back. Becomes the shop.','o'],
@@ -264,7 +264,7 @@ const open=[
 ['Economy',['Serial numbers on items, or the Goods approach (no-copy, creator check, item deletes itself)?','Prices in PC, and the value of PC.','Can PC go from Ponifia back to the server?','Does a treasure-hunt find give points or an item?','When a sub sells, does the PC go to the sub or the Dom?','Fish and apples: ask Ponifia for them, or keep them in SL only?','Do shop sales count toward the 500 points goal?','Minus points as punishment: how, and which settings?','Weights global, or per person?','Daily cap on points: on or off?','Daily cap on Ponifia calls: which number does Tricky want?']],
 ['Game rules',['After a release, do PC debt and penalty tasks stay?','Who may assign penalties besides the Dom?','Can existing PC pay a penalty?','Deadlines: calendar time, online time or none?','Wildcard outcomes, odds and timing.','XP: how it is counted, and levels.','Who manages the game\'s group account?','Can a sub refuse a task?','How hard is carrying: RLV walking, a time limit, or both?','Does a failed AFK check give only a money penalty, or also work?','Who may see transaction history, and for how long?']],
 ['Technical',['Can one server hold enough players and history? Load test.','Experience storage for cross-region state?','SL group roles and game roles together.','Can an outside maid system report a finished job?','Which land allows rezzing, and where to test first?','Forced teleport to a penalty job: RLV or an Experience?']],
-['With others',['The smallest useful AnaFin test.','What an AnaVision link should do.','Water rewards: talk with Mara, who runs the water system.']]];
+['With others',['The smallest useful AnaFin test.','What an AnaVision link should do.','Water tower: wait for Mara\'s open-source release, then build our own.']]];
 document.getElementById('open').innerHTML=open.map(g=>`<details><summary>${esc(g[0])} (${g[1].length})</summary><ul>${li(g[1])}</ul></details>`).join('');
 document.getElementById('checks').innerHTML=li(['One read-only call with the real Ponifia licence.','Goods: items are no-copy for the player; a fake item is refused.','Station Updater: remote script loading into a test station.','Treasure hunt radar: an unset key check works.']);
 
