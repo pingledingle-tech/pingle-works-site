@@ -239,7 +239,7 @@ const parts=[
 ['Worker Bucket','Carries water; full and empty.','b t'],
 ['Water station (old)','Collect and deliver water. Will be replaced by our own water tower built from Mara\'s open-source system.','b t'],
 ['Hunt object and radar HUD','Blind treasure hunt.','b'],
-['Station Updater','Updates the scripts in all stations from one box.','o'],
+['Station Updater','Updates the scripts in all stations from one box.','b t'],
 ['Goods','Stations give real items; a buyer station buys them back. Becomes the shop.','o'],
 ['Ponifia bridge','The only script that talks to Ponifia. Licence in a notecard, daily cap, no retries.','o p'],
 ['Works Shop','Sell and buy items for PC.','x'],
@@ -249,8 +249,8 @@ const parts=[
 document.getElementById('partsRows').innerHTML=parts.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td><td>${st(p[2])}</td></tr>`).join('');
 
 const working=['Economy: Ponifia licence and our own resources received. Direction decided 2 Dec; the plan text is being rewritten. Next: an architecture review, then one read-only call with the real licence.','Mesh: the owner looks at the remaining tools and finds wood textures; then upload and land impact.'];
-const next=['Swap in the current station scripts and test the menu changes (Close and Back everywhere).','Version 2 stations, fishing and the harvest station.','All HUD looks and their buttons.','Treasure hunt with RLV and with AnaVision.','AnaFin buttons, RLV lock and penalty through AnaFin.','Expired job, transfer to a second avatar, server stopped during a delivery.','Goods experiment.','Station Updater in one test station.'];
-const tested=['29 Nov: server ledger, register, water collect and deliver, dig and mine with the right tool, bucket, debt and repay, reset keeps balances.','30 Nov: the built Works HUD, all 33 prims and every button.','30 Nov: admin HUD types and stations pages.','1 Dec: scoreboard with names and points, ON/OFF, admin screen mode.','1 Dec: admin HUD new type, edit, points and penalty.','1 Dec: SL sends the licence header to Ponifia (fake key refused).','1 Dec: a serial number survives take, rez, reset, copy and a new owner.','1 Dec: Ponifia bridge refuses with no notecard, a fake licence, and over the daily cap.'];
+const next=['Swap in the current station scripts and test the menu changes (Close and Back everywhere).','Version 2 stations, fishing and the harvest station.','All HUD looks and their buttons.','Treasure hunt with RLV and with AnaVision.','AnaFin buttons, RLV lock and penalty through AnaFin.','Expired job, transfer to a second avatar, server stopped during a delivery.','Goods experiment.'];
+const tested=['29 Nov: server ledger, register, water collect and deliver, dig and mine with the right tool, bucket, debt and repay, reset keeps balances.','30 Nov: the built Works HUD, all 33 prims and every button.','30 Nov: admin HUD types and stations pages.','1 Dec: scoreboard with names and points, ON/OFF, admin screen mode.','1 Dec: admin HUD new type, edit, points and penalty.','1 Dec: SL sends the licence header to Ponifia (fake key refused).','1 Dec: a serial number survives take, rez, reset, copy and a new owner.','1 Dec: Ponifia bridge refuses with no notecard, a fake licence, and over the daily cap.','2 Dec: Station Updater updated a test station; taking the box mid-update restored the old scripts.'];
 const findings=[['29 Nov SL','AO and outfit from a second avatar ended up on the owner during a test. Seen once.','Cause unknown'],['29 Nov SL','Hover text often not visible in the owner\'s viewer.','Design or bug, later'],['30 Nov SL','Cancel job with no job says "Job cancelled."','Fixed in code, not tested'],['30 Nov SL','Register when already registered only says "OK".','Open'],['30 Nov SL','Admin HUD panel has a large empty area.','Owner to decide'],['30 Nov review','A lucky find can outweigh the work.','Owner to decide'],['30 Nov review','Transfer format is hard to type.','Idea: ask step by step'],['1 Dec sandbox','Treasure hunt Stop gives no answer when no round runs.','Open']];
 const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
 document.getElementById('working').innerHTML=li(working);
@@ -266,7 +266,7 @@ const open=[
 ['Technical',['Can one server hold enough players and history? Load test.','Experience storage for cross-region state?','SL group roles and game roles together.','Can an outside maid system report a finished job?','Which land allows rezzing, and where to test first?','Forced teleport to a penalty job: RLV or an Experience?']],
 ['With others',['The smallest useful AnaFin test.','What an AnaVision link should do.','Water tower: wait for Mara\'s open-source release, then build our own.']]];
 document.getElementById('open').innerHTML=open.map(g=>`<details><summary>${esc(g[0])} (${g[1].length})</summary><ul>${li(g[1])}</ul></details>`).join('');
-document.getElementById('checks').innerHTML=li(['One read-only call with the real Ponifia licence.','Goods: items are no-copy for the player; a fake item is refused.','Station Updater: remote script loading into a test station.','Treasure hunt radar: an unset key check works.']);
+document.getElementById('checks').innerHTML=li(['One read-only call with the real Ponifia licence.','Goods: items are no-copy for the player; a fake item is refused.','Treasure hunt radar: Join finds the hunt object.']);
 
 const ideas=[
 ['Banks and transport (Mia)',['A prison that exports goods.','A bank prim rezzed on each sim, connected to Ponifia.','Trusted bankers carry bank money between sims.','Banks and transports can be robbed: goods are either stolen or really moved by people travelling between sims.','A sim or group with its own named money, for example Queen Mia money.']],
