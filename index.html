@@ -254,7 +254,7 @@ const parts=[
 ['Gimp HUD','The owner\'s own HUD in black latex, red and chrome.','b']];
 document.getElementById('partsRows').innerHTML=parts.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td><td>${st(p[2])}</td></tr>`).join('');
 
-const bst=s=>{const m={done:['t','Done'],made:['d','Made'],ok:['t','Approved'],make:['o','To make'],build:['o','To build'],wait:['i','Waits'],idea:['i','Idea']};return s.split(' ').map(k=>`<span class="pill ${m[k][0]}">${m[k][1]}</span>`).join('')};
+const bst=s=>{const m={done:['t','Done'],made:['d','Made'],ok:['t','Approved'],make:['o','To make'],build:['o','To build'],wait:['i','Waits'],draft:['d','Draft'],idea:['i','Idea']};return s.split(' ').map(k=>`<span class="pill ${m[k][0]}">${m[k][1]}</span>`).join('')};
 const build=[
 ['0','Base: Works Server','Serial numbers, the right creator check, stations give items.',[
  ['Script','Server: register, check and delete serial numbers','build'],
@@ -274,12 +274,12 @@ const build=[
  ['Mesh','Gold nugget','ok'],
  ['Mesh','Stone, gemstones (diamond, ruby, emerald, sapphire)','made'],
  ['Texture','Signs: dig, mine','made'],
- ['Animation','Worker Dig, Worker Mine (loops)','make'],
+ ['Animation','Worker Dig, Worker Mine (loops; drafts made in PinglyMotion, not tested in SL)','draft'],
  ['Sound','Spade and pick hits, a chime on a find','idea']]],
 ['2','Shop','Sell for PC, buy at double price.',[
  ['Script','Shop: buys at 1 PC per point, sells at double, pays debt first, buying free, the Dom\'s share','build'],
  ['Mesh','Buyer counter (old oak shop counter)','make'],
- ['Animation','Worker Hand Over','make'],
+ ['Animation','Worker Hand Over (draft)','draft'],
  ['Sound','A whistle on a sale','idea']]],
 ['3','Dom and rules','The Dom owns and controls something.',[
  ['Script','Works HUD rebuilt: Dom lock, self-lock released by a Dom or Foreman, running away, no Unlock button','build'],
@@ -291,7 +291,7 @@ const build=[
  ['Script','PonifiaBridge inside the Works Server, mapping in its notecard','build'],
  ['Script','ATM','build'],
  ['Mesh','ATM: old savings-bank cabinet, small glowing screen','make'],
- ['Animation','Worker ATM','make']]],
+ ['Animation','Worker ATM (draft)','draft']]],
 ['5','Other jobs','Farm, orchard, fishing, feeding.',[
  ['Script','Carrot field and apple tree with cooldown and growth stages','build'],
  ['Script','Fishing, Minecraft style; several animations per station','build'],
@@ -304,7 +304,7 @@ const build=[
  ['Mesh','Worker Sickle, Worker Fishing Rod','made'],
  ['Mesh','Jetty','make'],
  ['Mesh','Feed trough','make'],
- ['Animation','Worker Harvest, Worker Fish Wait, Cast and Pull, Worker Feed','make'],
+ ['Animation','Worker Harvest, Fish Wait, Fish Cast, Fish Pull, Feed, Pump, Carry Bucket, Pour, Hunt Dig (drafts)','draft'],
  ['Sound','Water splash for fishing','made'],
  ['Sound','Plop on a bite, clonk for the old boot, chime for the goldfish','idea'],
  ['Mesh','Well and Worker Bucket (bucket approved)','wait']]],
