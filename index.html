@@ -118,7 +118,7 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:0 16px 32px}
 <p class="lead">Where goods become PingleCoin, and tools are bought.</p>
 <div class="grid">
 <div class="note"><span class="pill d">Built</span><h3>Sell</h3><p>Today the item sells itself: rez it, touch it, Sell. The Works Server checks its serial number and pays 1 PC per point, Worker debt first, the rest as coins.</p></div>
-<div class="note"><span class="pill o">Open</span><h3>Buy</h3><p>Tools are bought in the shop for coins; a new player gets one simple starter tool free. What the shop sells and the prices are open.</p></div>
+<div class="note"><span class="pill d">Built</span><h3>Buy</h3><p>Choose a thing, pay with coins (Pay shop on each coin), get it; a coin worth more gives change. One free starter tool per player. The owner sets prices, or auto: double the item's points.</p></div>
 </div>
 </section>
 
@@ -240,16 +240,16 @@ const parts=[
 ['Works Server','Ledger: register, debt, earned points, serial numbers, coins (1, 5, 10, 50). Station types, weighting, penalties per event. No menu: the admin HUD sets it up. Journal so nothing is paid twice.','b t'],
 ['PingleCoin','Physical coins of 1, 5, 10 and 50 with serial numbers. Given like any object; a coin pays debt with change back.','b'],
 ['Works Station','Finds the server by itself, gets its job type (dig, mine, harvest, fish), checks tool and distance, plays the animation. Start by touch, sit or Work here; one job at a time per worker.','b t'],
-['Works HUD (player)','Points, debt, progress bar, status icons. Work here, Progress, Cancel job, Tools. Finds the server and registers by itself; no lock.','b t'],
+['Works HUD (player)','Points, debt, progress bar, status icons. Work here, Progress, Cancel job. Finds the server and registers by itself; no lock.','b t'],
 ['Admin HUD','Job types, stations, points, penalties per event, water routes from a list, workers (debt, assessment, reviewer), all from menus. No notecards, no UUIDs.','b t'],
 ['Scoreboard','Top players in burned letters; admin screen mode.','b t'],
 ['Worker Bucket','Carries water; full and empty.','b t'],
 ['Water station (old)','Collect and deliver water. Will be replaced by our own water tower built from Mara\'s open-source system.','b t'],
 ['Hunt object and radar HUD','Blind treasure hunt.','b'],
 ['Station Updater','Updates the scripts in all stations from one box.','b t'],
-['Goods','Stations give real items; a buyer station buys them back. Becomes the shop.','o'],
+['Items','Stations give real items with serial numbers; an item sells itself for PingleCoin.','b'],
 ['Ponifia bridge','The only script that talks to Ponifia. Licence in a notecard, daily cap, no retries.','o p'],
-['Works Shop','Sell and buy items for PC.','x'],
+['Works Shop','Sells tools and goods for coins, with change; one free starter tool.','b'],
 ['Works ATM','Items and PC in and out of Ponifia.','x'],
 ['Feed station','Ponies eat carrots: a drain for the economy.','x'],
 ['Gimp HUD','The owner\'s own HUD in black latex, red and chrome.','b']];
@@ -337,7 +337,7 @@ const decided=['The system is called Pingle Works. It may be sold; Ponifia and A
 document.getElementById('decided').innerHTML=li(decided);
 const open=[
 ['Economy',['Treasure hunt: prize types, and build on the water-route system or not?','Can PC go from Ponifia back to the server?','Daily cap on Ponifia calls: which number does Tricky want?']],
-['Game rules',['Deadlines: none for now, decide later.','Treasure hunt, nothing found: PingleCoin debt for now (set by Claude). Keep it?','The shop: what it sells, the prices, and which starter tool is free.']],
+['Game rules',['Deadlines: none for now, decide later.','Treasure hunt, nothing found: PingleCoin debt for now (set by Claude). Keep it?','The shop: which tools to sell and their prices (the owner sets them in the shop).']],
 ['Technical',['Can one server hold enough players and history? Load test.','Experience storage for cross-region state?','Can an outside maid system report a finished job?','Which land allows rezzing, and where to test first?','Forced teleport to a penalty job: RLV or an Experience?','Which web service for the history, and how it knows a message is from our server.']],
 ['With others',['The smallest useful AnaFin test.','What an AnaVision link should do.','Water tower: wait for Mara\'s open-source release, then build our own.']]];
 document.getElementById('open').innerHTML=open.map(g=>`<details><summary>${esc(g[0])} (${g[1].length})</summary><ul>${li(g[1])}</ul></details>`).join('');
