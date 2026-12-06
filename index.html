@@ -62,7 +62,7 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:0 16px 32px}
 <h1>Pingle Works</h1>
 <p>A work and trade game for Second Life. Players work at stations, get real items, sell them for PingleCoin and bank both in Ponifia. This page shows what is decided, what is open, and what is only an idea.</p>
 <nav id="nav">
-<a href="#overview">Overview</a><a href="#parts">Parts</a><a href="#games">Games</a><a href="#status">Status</a><a href="#decisions">Decided and open</a><a href="#ideas">Ideas</a><a href="#people">People</a>
+<a href="#overview">Overview</a><a href="#parts">Parts</a><a href="#games">Games</a><a href="#build">Build list</a><a href="#status">Status</a><a href="#decisions">Decided and open</a><a href="#ideas">Ideas</a><a href="#people">People</a>
 </nav>
 </header>
 <main>
@@ -127,7 +127,7 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:0 16px 32px}
 <p class="lead">Every object, what it does, and how far it has come.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>What it does</th><th>State</th></tr></thead><tbody id="partsRows"></tbody></table></div>
 <h2 style="margin-top:28px">Resources in Ponifia</h2>
-<p>Carrot, Golden Nugget, Stone, Diamond, Emerald, Ruby, Sapphire and PingleCoin. <span class="pill o">Open</span> Fish and apples are not resources yet. No stirrups.</p>
+<p>Carrot, Golden Nugget, Stone, Diamond, Emerald, Ruby, Sapphire and PingleCoin. <span class="pill d">Decided</span> All goods can go to Ponifia; Coal, Apple and the fish are asked for later, after testing. No stirrups.</p>
 <h2 style="margin-top:28px">Mesh</h2>
 <p>Set 1 and 2 items, the Works Server, a carrot field row and the Worker Bucket are made. Gold nugget and bucket approved by the owner in SL. Next: the other tools, wood for handles, then upload and real land impact on the test grid.</p>
 </section>
@@ -185,6 +185,12 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:0 16px 32px}
 <p>Collect water at the well with the Worker Bucket and deliver it. <span class="pill o">Open</span> Troughs: not now, maybe later (owned by Molly and Magic). Waiting for Mara's open-source water tower system (end of week): our own copy with our own key, linked to Ponifia through her middle layer.</p>
 </div>
 </div>
+</section>
+
+<section id="build" hidden>
+<h2>Build list</h2>
+<p class="lead">Everything to build, step by step: scripts, mesh, textures, sounds and animations. Each step is tested in Second Life before the next starts.</p>
+<div id="buildSteps"></div>
 </section>
 
 <section id="status" hidden>
@@ -248,6 +254,74 @@ const parts=[
 ['Gimp HUD','The owner\'s own HUD in black latex, red and chrome.','b']];
 document.getElementById('partsRows').innerHTML=parts.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td><td>${st(p[2])}</td></tr>`).join('');
 
+const bst=s=>{const m={done:['t','Done'],made:['d','Made'],ok:['t','Approved'],make:['o','To make'],build:['o','To build'],wait:['i','Waits'],idea:['i','Idea']};return s.split(' ').map(k=>`<span class="pill ${m[k][0]}">${m[k][1]}</span>`).join('')};
+const build=[
+['0','Base: Works Server','Serial numbers, the right creator check, stations give items.',[
+ ['Script','Server: register, check and delete serial numbers','build'],
+ ['Script','Item check uses the server\'s creator (needed before selling)','build'],
+ ['Script','Stations give items instead of points as balance','build'],
+ ['Script','Item script: makes its serial on first rez, listens only while waiting','build'],
+ ['Test','Serial flow (test objects)','done'],
+ ['Mesh','Works Server: steampunk iron safe','made'],
+ ['Sound','Server start-up and steam loop (where they play: open)','made']]],
+['1','Dig and mine','The first playable round, Minecraft style.',[
+ ['Script','Dig and mine stations: short actions, odds, stone and dirt only a message','build'],
+ ['Mesh','Dig spot (low mound of earth)','make'],
+ ['Mesh','Gold and gem vein','make'],
+ ['Mesh','Rock face or mine entrance','make'],
+ ['Mesh','Coal','make'],
+ ['Mesh','Worker Shovel and Worker Pickaxe (owner to look in SL, wood for handles)','made'],
+ ['Mesh','Gold nugget','ok'],
+ ['Mesh','Stone, gemstones (diamond, ruby, emerald, sapphire)','made'],
+ ['Texture','Signs: dig, mine','made'],
+ ['Animation','Worker Dig, Worker Mine (loops)','make'],
+ ['Sound','Spade and pick hits, a chime on a find','idea']]],
+['2','Shop','Sell for PC, buy at double price.',[
+ ['Script','Shop: buys at 1 PC per point, sells at double, pays debt first, buying free, the Dom\'s share','build'],
+ ['Mesh','Buyer counter (old oak shop counter)','make'],
+ ['Animation','Worker Hand Over','make'],
+ ['Sound','A whistle on a sale','idea']]],
+['3','Dom and rules','The Dom owns and controls something.',[
+ ['Script','Works HUD rebuilt: Dom lock, self-lock released by a Dom or Foreman, running away, no Unlock button','build'],
+ ['Script','Goods to the Dom, quota, the ten penalty events, PC debt','build'],
+ ['Script','Roles: Foreman by group tag, Handlers by friends, role names notecard','build'],
+ ['Texture','HUD panels and buttons (exist; update for the new buttons)','made'],
+ ['Texture','"Runaway" mark on the HUD and scoreboard','make']]],
+['4','Ponifia bank','Goods and PC in and out of Ponifia.',[
+ ['Script','PonifiaBridge inside the Works Server, mapping in its notecard','build'],
+ ['Script','ATM','build'],
+ ['Mesh','ATM: old savings-bank cabinet, small glowing screen','make'],
+ ['Animation','Worker ATM','make']]],
+['5','Other jobs','Farm, orchard, fishing, feeding.',[
+ ['Script','Carrot field and apple tree with cooldown and growth stages','build'],
+ ['Script','Fishing, Minecraft style; several animations per station','build'],
+ ['Script','Feed station: uses up a carrot or an apple','build'],
+ ['Mesh','Carrot field row (three states)','made'],
+ ['Mesh','Carrot, apples (red and green)','made'],
+ ['Mesh','Carrot bunch','make'],
+ ['Mesh','Apple tree','make'],
+ ['Mesh','Fish (perch, trout, pike, goldfish), old boot','made'],
+ ['Mesh','Worker Sickle, Worker Fishing Rod','made'],
+ ['Mesh','Jetty','make'],
+ ['Mesh','Feed trough','make'],
+ ['Animation','Worker Harvest, Worker Fish Wait, Cast and Pull, Worker Feed','make'],
+ ['Sound','Water splash for fishing','made'],
+ ['Sound','Plop on a bite, clonk for the old boot, chime for the goldfish','idea'],
+ ['Mesh','Well and Worker Bucket (bucket approved)','wait']]],
+['6','Crates and pony carts','Goods carried in pony carts.',[
+ ['Mesh','Crate that holds a count of goods','make'],
+ ['Mesh','Pony cart','idea']]],
+['7','Full game','Later.',[
+ ['Script','Dom HUD','build'],
+ ['Script','Wildcard','build'],
+ ['Script','Levels and titles from the hidden points','build'],
+ ['Script','History to a web service (which service: open)','build'],
+ ['Script','HuntServer inside the Works Server','build'],
+ ['Texture','Wildcard cards: dark purple, gold border','make'],
+ ['Texture','Radar for the treasure hunt','made'],
+ ['Sound','Radar beep','made']]]];
+document.getElementById('buildSteps').innerHTML=build.map(b=>`<div class="note" style="margin-bottom:14px"><h3>Step ${esc(b[0])}: ${esc(b[1])}</h3><p>${esc(b[2])}</p><div class="scroll"><table class="stack"><thead><tr><th>Kind</th><th>What</th><th>State</th></tr></thead><tbody>${b[3].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${bst(r[2])}</td></tr>`).join('')}</tbody></table></div></div>`).join('');
+
 const working=['Economy: Ponifia licence and our own resources received. Direction decided 2 Dec; the plan text is being rewritten. Next: an architecture review, then one read-only call with the real licence.','Mesh: the owner looks at the remaining tools and finds wood textures; then upload and land impact.'];
 const next=['Swap in HuntServer and HuntRadar, then test the menu changes (Close and Back everywhere). Stations done 2 Dec.','Version 2 stations, fishing and the harvest station.','All HUD looks and their buttons.','Treasure hunt with RLV and with AnaVision.','AnaFin buttons, RLV lock and penalty through AnaFin.','Expired job, transfer to a second avatar, server stopped during a delivery.','Goods experiment.'];
 const tested=['29 Nov: server ledger, register, water collect and deliver, dig and mine with the right tool, bucket, debt and repay, reset keeps balances.','30 Nov: the built Works HUD, all 33 prims and every button.','30 Nov: admin HUD types and stations pages.','1 Dec: scoreboard with names and points, ON/OFF, admin screen mode.','1 Dec: admin HUD new type, edit, points and penalty.','1 Dec: SL sends the licence header to Ponifia (fake key refused).','1 Dec: a serial number survives take, rez, reset, copy and a new owner.','1 Dec: Ponifia bridge refuses with no notecard, a fake licence, and over the daily cap.','2 Dec: Station Updater updated a test station; taking the box mid-update restored the old scripts.','6 Dec: an item makes its own serial number on first rez, registers once and is redeemed once.'];
@@ -278,15 +352,15 @@ const ideas=[
 ['Dom play',['Dom HUD with an overview of subs.','Wheel of fate filled by the Dom.','Daily task board with risk ratings.','The Dom adds an extra rule for the day.','Weekly summary to the Dom.','Remote HUD lock, green to red.']],
 ['The Dom owns the work',['Inspection tray: the Dom approves or rejects goods ("Redo it").','Tribute and allowance: a share of goods or PC goes to the Dom.','Branded goods: "Harvested by X. Property of Y."','Diligence score: the Dom sees effort, not only the balance.']],
 ['Quota and permission',['Daily quota: met gives a privilege, missed gives a penalty card.','Ask permission: Yes, No or "Earn it (+3)".','Standing orders while the Dom is away, with a summary when back.','Voluntary restrictions (blindfold, no chat, no IM) give better goods.']],
-['Team play',['Working together pays off when switched on: active players only, a small group cap.','Overseer: a promoted sub gets a cut and reports slackers.','Chain gang: paired subs, bonus only while both work.','Pony and handler: the pony pulls the cart and is fed a carrot.']],
+['Team play',['Working together pays off when switched on: active players only, a small group cap.','Head Sub: a promoted sub gets a cut and reports slackers.','Chain gang: paired subs, bonus only while both work.','Pony and handler: the pony pulls the cart and is fed a carrot.']],
 ['Hunt with trust',['Blind digger and sighted handler, chat only.','Two-digger treasures.','A penalty card instead of point loss.']],
 ['Punishment as play',['Shame corner at the scoreboard, and "Slacker of the day".','Debt bondage, and debt forgiven by the Dom.','Privileges bought with PC: a break, chat, a treat, a title.']],
-['Safety',['Safeword button: all RLV off, penalties paused, no cost.','Hard limits set by the sub.']],
+['Limits',['Hard limits set by the sub.']],
 ['Progress and fun',['Badges and titles: "First spill".','Danger zone with a wobbling walk.','Task chains: a mistake restarts the part.','Penalty jobs with teleport.','Rent a compass or minimap in the HUD.']],
 ['Sound',['Short sound for each job.','Plop on a bite, clonk for the old boot, chime for the goldfish.','Sound on/off and volume, low by default.']]];
 document.getElementById('ideaGrid').innerHTML=ideas.map(g=>`<div class="note"><span class="pill i">Idea</span><h3>${esc(g[0])}</h3><ul>${li(g[1])}</ul></div>`).join('');
 
-const views=['overview','parts','games','status','decisions','ideas','people'];
+const views=['overview','parts','games','build','status','decisions','ideas','people'];
 const show=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'overview';for(const id of views)document.getElementById(id).hidden=id!==v;for(const a of document.querySelectorAll('#nav a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}};
 window.addEventListener('hashchange',()=>{show();window.scrollTo(0,0)});
 show();
