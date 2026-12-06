@@ -254,13 +254,13 @@ const parts=[
 ['Gimp HUD','The owner\'s own HUD in black latex, red and chrome.','b']];
 document.getElementById('partsRows').innerHTML=parts.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td><td>${st(p[2])}</td></tr>`).join('');
 
-const bst=s=>{const m={done:['t','Done'],made:['d','Made'],ok:['t','Approved'],make:['o','To make'],build:['o','To build'],wait:['i','Waits'],draft:['d','Draft'],idea:['i','Idea']};return s.split(' ').map(k=>`<span class="pill ${m[k][0]}">${m[k][1]}</span>`).join('')};
+const bst=s=>{const m={done:['t','Done'],made:['d','Made'],ok:['t','Approved'],make:['o','To make'],build:['o','To build'],wait:['i','Waits'],draft:['d','Draft'],sand:['d','Sandbox OK'],idea:['i','Idea']};return s.split(' ').map(k=>`<span class="pill ${m[k][0]}">${m[k][1]}</span>`).join('')};
 const build=[
 ['0','Base: Works Server','Serial numbers, the right creator check, stations give items.',[
- ['Script','Server: register, check and delete serial numbers','build'],
- ['Script','Item check uses the server\'s creator (needed before selling)','build'],
- ['Script','Stations give items instead of points as balance','build'],
- ['Script','Item script: makes its serial on first rez, listens only while waiting','build'],
+ ['Script','Server: register, check and delete serial numbers',''sand'],
+ ['Script','Item check uses the server\'s creator (needed before selling)',''sand'],
+ ['Script','Stations give items instead of points as balance',''sand'],
+ ['Script','Item script: makes its serial on first rez, listens only while waiting',''sand'],
  ['Test','Serial flow (test objects)','done'],
  ['Mesh','Works Server: steampunk iron safe','made'],
  ['Sound','Server start-up and steam loop (where they play: open)','made']]],
