@@ -238,7 +238,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const st=s=>{const m={t:['t','Tested in SL'],b:['d','Built'],o:['o','Draft'],x:['i','Idea'],p:['p','Add-on']};return s.split(' ').map(k=>`<span class="pill ${m[k][0]}">${m[k][1]}</span>`).join('')};
 const parts=[
 ['Works Server','Ledger: register, debt, earned points, serial numbers, coins (1, 5, 10, 50). Station types, weighting, penalties per event. No menu: the admin HUD sets it up. Journal so nothing is paid twice.','b t'],
-['PingleCoin','Physical coins of 1, 5, 10 and 50 with serial numbers. Given like any object; a coin pays debt with change back.','b'],
+['PingleCoin','Physical coins of 1, 5, 10 and 50 with serial numbers. Given like any object; a coin pays debt with change back.','b t'],
 ['Works Station','Finds the server by itself, gets its job type (dig, mine, harvest, fish), checks tool and distance, plays the animation. Start by touch, sit or Work here; one job at a time per worker.','b t'],
 ['Works HUD (player)','Level and title, debt with a paid bar, current job. Work here, Progress, Cancel job, Tools, Feed; Hunt radar and Offer in the menu. Finds the server and registers by itself; the Dom can lock it.','b'],['Dom HUD','My subs (lock, unlock, release, set debt, assess, penalty log, Pingle, Handlers), offers, and All subs for a Foreman.','b'],
 ['Admin HUD','Job types, stations, points, penalties per event, water routes from a list, workers (debt, assessment, reviewer), all from menus. No notecards, no UUIDs.','b t'],
@@ -247,9 +247,9 @@ const parts=[
 ['Water station (old)','Collect and deliver water. Will be replaced by our own water tower built from Mara\'s open-source system.','b t'],
 ['Hunt object','Blind treasure hunt; the radar is in the Works HUD.','b'],
 ['Station Updater','Updates the scripts in all stations from one box.','b t'],
-['Items','Stations give real items with serial numbers; an item sells itself for PingleCoin.','b'],
+['Items','Stations give real items with serial numbers; an item sells itself for PingleCoin.','b t'],
 ['Ponifia bridge','The only script that talks to Ponifia. Licence inside a no-modify script, daily cap, no retries. Works with the real licence: add and consume for all eight resources.','t p'],
-['Works Shop','Sells tools and goods for coins, with change; one free starter tool.','b'],
+['Works Shop','Sells tools and goods for coins, with change; one free starter tool.','b t'],
 ['Works ATM','Items and PC in and out of Ponifia.','x'],
 ['Feeding','A pony eats a carrot or apple from the ground, or from the Works HUD: a drain for the economy.','b'],
 ['Gimp HUD','The owner\'s own HUD in black latex, red and chrome.','b']];
@@ -278,7 +278,8 @@ const build=[
  ['Animation','Worker Dig, Worker Mine (loops; drafts made in PinglyMotion, not tested in SL)','draft'],
  ['Sound','Spade and pick hits, a chime on a find','idea']]],
 ['2','Shop','Sell for PC, buy at double price.',[
- ['Script','Shop: buys at 1 PC per point, sells at double, pays debt first, buying free, the Dom\'s share','build'],
+ ['Script','Selling an item for PC, buying a tool with coins and change, paying debt with a coin (tested in SL 6 Dec)','done'],
+ ['Script','Shop: selling goods at double price, buying free, the Dom\'s share','build'],
  ['Mesh','Buyer counter (old oak shop counter)','make'],
  ['Animation','Worker Hand Over (draft)','draft'],
  ['Sound','A whistle on a sale','idea']]],
