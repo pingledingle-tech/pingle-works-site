@@ -124,7 +124,7 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:0 16px 32px}
 
 <section id="parts" hidden>
 <h2>The parts</h2>
-<p class="lead">Every object, what it does, how far it has come, and whether it is in SL now (owner, 13 Dec). Scripts in the objects that are in SL may be older than Git.</p>
+<p class="lead">Every object, what it does, how far it has come, and whether it is in SL now (owner, 14 Dec). Scripts in the objects that are in SL may be older than Git.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>What it does</th><th>State</th><th>In SL now</th></tr></thead><tbody id="partsRows"></tbody></table></div>
 <h2 style="margin-top:28px">Resources in Ponifia</h2>
 <p>Carrot, Golden Nugget, Stone, Diamond, Emerald, Ruby, Sapphire and PingleCoin. <span class="pill d">Decided</span> All goods can go to Ponifia; Coal, Apple and the fish are asked for later, after testing. No stirrups.</p>
@@ -251,7 +251,7 @@ const parts=[
 ['Hunt object','Blind treasure hunt; the radar is in the Worker HUD.','b','n'],
 ['Station Updater','Updates the scripts in all stations from one box.','b t','n'],
 ['Items','Stations give real items with serial numbers; an item sells itself for PingleCoin.','b t','y old coin, gold nugget, clay pot, carrot, coal, six fish'],
-['Ponifia bridge','The only script that talks to Ponifia. Licence inside a no-modify script, daily cap, no retries. Works with the real licence: add and consume for all eight resources.','t p','u belongs in the Server; not checked'],
+['Ponifia bridge','The only script that talks to Ponifia. Licence inside a no-modify script, daily cap, no retries. Works with the real licence: add and consume for all eight resources.','t p','y in the Server: Licence set, Transfer works (12 Dec)'],
 ['Workshop','Sells tools and goods for coins, with change; one free starter tool.','b t','y'],
 ['ATM','Bank goods and PingleCoin into Ponifia (next to the ATM, Bank on the object), see the balance. Taking out comes later.','b','y menu works; Ponifia link not working yet (14 Dec)'],
 ['Feeding','A pony eats a carrot or apple from the ground, or from the Worker HUD: a drain for the economy.','b','n'],
@@ -263,21 +263,21 @@ document.getElementById('partsRows').innerHTML=parts.map(p=>`<tr><td><b>${esc(p[
 const bst=s=>{const m={done:['t','Done'],made:['d','Made'],ok:['d','Approved, not in SL'],make:['o','To make'],build:['o','To build'],wait:['i','Waits'],draft:['d','Draft'],sand:['d','Sandbox OK'],idea:['i','Idea']};return s.split(' ').map(k=>`<span class="pill ${m[k][0]}">${m[k][1]}</span>`).join('')};
 const build=[
 ['0','Base: Server','Serial numbers, the right creator check, stations give items.',[
- ['Script','Server: register, check and delete serial numbers','sand'],
- ['Script','Item check uses the server\'s creator (needed before selling)','sand'],
- ['Script','Stations give items instead of points as balance','sand'],
- ['Script','Item script: makes its serial on first rez, listens only while waiting','sand'],
+ ['Script','Server: register, check and delete serial numbers (in SL: items register and sell, 14 Dec)','done'],
+ ['Script','Item check uses the server\'s creator (in SL 14 Dec; the owner plays with own items too)','done'],
+ ['Script','Stations give items instead of points as balance (in SL: Dig Site, Carrot field, Mine)','done'],
+ ['Script','Item script: makes its serial on first rez, listens only while waiting (in SL)','done'],
  ['Test','Serial flow (test objects)','done'],
  ['Mesh','Server: steampunk iron safe (uploaded 6 Dec, land impact 1.64, PBR)','done'],
  ['Sound','Server start-up and steam loop (where they play: open)','made']]],
 ['1','Dig and mine','The first playable round, Minecraft style.',[
- ['Script','Dig and mine stations: short actions, odds, stone and dirt only a message (Dig Site tested in SL 10 Dec)','done'],
- ['Mesh','Dig spot (low mound of earth)','ok'],
+ ['Script','Dig and mine stations: short actions, odds, stone and dirt only a message (Dig Site tested in SL 10 Dec; Dig Site mesh and Mine in SL 14 Dec)','done'],
+ ['Mesh','Dig spot (low mound of earth): uploaded as the Dig Site (14 Dec)','done'],
  ['Mesh','Gold and gem vein (a stone heap for now)','wait'],
- ['Mesh','Mine entrance (AI draft, approved for the owner\'s PBR)','ok'],
- ['Mesh','Coal (AI draft, approved for the owner\'s PBR)','ok'],
- ['Mesh','Worker Shovel and Worker Pickaxe','ok'],
- ['Mesh','Gold nugget','ok'],
+ ['Mesh','Mine entrance: uploaded with the owner\'s PBR, the Mine station (14 Dec)','done'],
+ ['Mesh','Coal: uploaded, a find in the Mine (14 Dec)','done'],
+ ['Mesh','Worker Shovel and Worker Pickaxe: uploaded with PBR, in the Workshop (14 Dec)','done'],
+ ['Mesh','Gold nugget: uploaded, a find in the Dig Site and the Mine (14 Dec)','done'],
  ['Mesh','Stone v2, gemstones v2 (diamond, ruby, emerald, sapphire), with LODs','ok'],
  ['Texture','Signs: dig, mine','made'],
  ['Animation','Worker Dig, Worker Mine (loops; drafts made in PinglyMotion, not tested in SL)','draft'],
@@ -285,8 +285,8 @@ const build=[
 ['2','Shop','Sell for PC, buy at double price.',[
  ['Script','Selling an item for PC, buying a tool with coins and change, paying debt with a coin (tested in SL 6 Dec)','done'],
  ['Script','The Dom\'s share of a Sub\'s sale, set on the Dom HUD (sandbox, 7 Dec)','sand'],
- ['Script','Workshop: sells tools and goods at double price or the owner\'s prices, pages of 5 (sandbox)','sand'],
- ['Mesh','Buyer counter (AI draft, plain and PBR versions approved)','ok'],
+ ['Script','Workshop: sells tools and goods at double price or the owner\'s prices, pages of 5; in SL with the Shop prices notecard and a free starter tool (14 Dec)','done'],
+ ['Mesh','Buyer counter: uploaded with the owner\'s PBR as the Workshop (14 Dec)','done'],
  ['Animation','Worker Hand Over (draft)','draft'],
  ['Sound','A whistle on a sale','idea']]],
 ['3','Dom and rules','The Dom owns and controls something.',[
@@ -300,35 +300,38 @@ const build=[
 ['4','Ponifia bank','Goods and PC in and out of Ponifia.',[
  ['Script','PonifiaBridge with the real licence (Ponifia bridge, 7 Dec)','done'],
  ['Script','PonifiaBridge as its own script in the Server; Transfer tested in SL 12 Dec','done'],
- ['Script','ATM: bank goods and coins, balance (sandbox, 7 Dec)','sand'],
+ ['Script','ATM: bank goods and coins, balance (sandbox 7 Dec; in SL 14 Dec the menu works, but Ponifia refuses the licence key)','sand'],
  ['Script','ATM: take PingleCoin and goods out of Ponifia','build'],
- ['Mesh','ATM: old savings-bank cabinet (AI draft, plain and PBR versions approved)','ok'],
+ ['Mesh','ATM: old savings-bank cabinet, uploaded with the owner\'s PBR (14 Dec)','done'],
  ['Animation','Worker ATM (draft)','draft']]],
 ['5','Other jobs','Farm, orchard, fishing, feeding.',[
- ['Script','Carrot field and apple tree: cooldown and growth stages (grow prims 1-3) in the station scripts (sandbox)','sand'],
- ['Script','Fishing, Minecraft style: wait, bite, Pull! within 3 seconds (sandbox)','sand'],
+ ['Script','Carrot field and apple tree: cooldown and growth stages (grow prims 1-3) in the station scripts (sandbox); the Carrot field gives carrots in SL (14 Dec, no cooldown set yet)','done'],
+ ['Script','Fishing, Minecraft style: wait, bite, Pull! within 3 seconds (sandbox; the Jetty is set up in SL 14 Dec, not fished yet)','sand'],
  ['Script','Feed trough: workers fill it with carrots and apples, ponies eat from it (sandbox, 13 Dec)','sand'],
- ['Mesh','Carrot field v2 (two half rows, new soil), with LODs','ok'],
- ['Mesh','Carrot, apples v2 (red and green), with LODs','ok'],
+ ['Mesh','Carrot field v2: uploaded, a harvest station (14 Dec); the soil faces point down (Double Sided for now)','done'],
+ ['Mesh','Carrot: uploaded, from the Carrot field and sold in the Workshop (14 Dec)','done'],
+ ['Mesh','Apples v2 (red and green), with LODs','ok'],
  ['Mesh','Carrot bunch (AI draft, approved for the owner\'s PBR)','ok'],
  ['Mesh','Apple tree','make'],
- ['Mesh','Fish (salmon, brown trout, arctic char, perch, pike, tuna) approved; old boot to remake','made'],
- ['Mesh','Worker Sickle, Worker Fishing Rod','ok'],
- ['Mesh','Jetty (AI draft, approved for the owner\'s PBR)','ok'],
- ['Mesh','Feed trough (AI draft, approved for the owner\'s PBR)','ok'],
+ ['Mesh','Fish (salmon, trout, arctic char, perch, pike, tuna): uploaded, finds at the Jetty (14 Dec)','done'],
+ ['Mesh','Old boot: to remake (a message only for now)','make'],
+ ['Mesh','Worker Sickle, Worker Fishing Rod: uploaded with PBR, in the Workshop (14 Dec)','done'],
+ ['Mesh','Worker Hoe for the Carrot field (owner, 14 Dec)','make'],
+ ['Mesh','Jetty: uploaded (14 Dec); a textured prim is the fishing station for now','done'],
+ ['Mesh','Feed trough: uploaded with the owner\'s PBR (14 Dec); to fix: feed is face 1, sides too thin','done'],
  ['Animation','Worker Harvest, Fish Wait, Fish Cast, Fish Pull, Feed, Pump, Carry Bucket, Pour, Hunt Dig (drafts)','draft'],
  ['Sound','Water splash for fishing','made'],
  ['Sound','Plop on a bite, clonk for the old boot, chime for the goldfish','idea'],
  ['Mesh','Well (AI draft, plain and PBR versions approved) and Worker Bucket','ok']]],
 ['6','Crates and pony carts','Crates carry goods, for example from a Dig Site to the Workshop. Pony carts come later.',[
- ['Script','Crate: holds 10 goods, heavy with RLV while loaded, Unload at the Workshop (sandbox, 13 Dec)','sand'],
- ['Mesh','Crate (AI draft, approved for the owner\'s PBR)','ok'],
+ ['Script','Crate: holds 10 goods, heavy with RLV while loaded, Unload at the Workshop (sandbox, 13 Dec; in SL with the script 14 Dec, not played yet)','sand'],
+ ['Mesh','Crate: uploaded with the owner\'s PBR (14 Dec, land impact 1)','done'],
  ['Mesh','Delivery point and puddle (AI drafts, approved for the owner\'s PBR)','ok'],
  ['Mesh','Pony cart','idea']]],
 ['7','Full game','Later.',[
  ['Script','Dom HUD panel (built 11 Dec, tested in SL 12 Dec)','done'],
  ['Script','Wildcard: voluntary and forced draw, cards notecard (sandbox, 12 Dec)','sand'],
- ['Script','Levels and titles from the hidden points (level 1 tested in SL 12 Dec)','sand'],
+ ['Script','Levels and titles from the hidden points (in SL: level 1 on 12 Dec, the owner at level 3 Miner on 14 Dec)','done'],
  ['Script','History to a web service (which service: open)','build'],
  ['Script','HuntServer inside the Server','build'],
  ['Texture','Wildcard cards: dark purple, gold border','make'],
@@ -336,9 +339,9 @@ const build=[
  ['Sound','Radar beep','made']]]];
 document.getElementById('buildSteps').innerHTML=build.map(b=>`<div class="note" style="margin-bottom:14px"><h3>Step ${esc(b[0])}: ${esc(b[1])}</h3><p>${esc(b[2])}</p><div class="scroll"><table class="stack"><thead><tr><th>Kind</th><th>What</th><th>State</th></tr></thead><tbody>${b[3].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${bst(r[2])}</td></tr>`).join('')}</tbody></table></div></div>`).join('');
 
-const working=['Worker HUD for players (6 Dec, built in SL and finds the server; minimize tested in SL 13 Dec, other buttons not played yet): one texture, level and title instead of points, debt with a bar of how much of a PingleCoin penalty is paid, Work here, Progress, Cancel job, Tools (from the #RLV folder), Feed, Hunt and Ownership.','Dom HUD (6 Dec; ownership, lock, unlock and release tested in SL 10 Dec; the panel with her name, lock and debt, and Set debt and Pingle tested in SL 12 Dec; the rest sandbox only): a Sub asks the Dom to own her (Ownership), the Dom accepts; lock and unlock her HUD, release (and clear her debt), set debt, assess, penalty log, Pingle, Handlers, share and quota (12 Dec, sandbox only). A Foreman (group tag) can take over when a Dom is gone. Running away is punished.','Economy: adding and using up all eight Ponifia resources works with the real licence. ATM built in the sandbox (7 Dec): bank goods and coins, balance; next a test in SL. The Dom\'s share of a Sub\'s sale is built too.','Mesh: everything made so far is approved in LiveMesh, with LODs for the v2 apples, gemstones, stone and carrot field. Next: upload on the test grid and real land impact. Still to make: Pingle Coin (the owner), old boot, gold and gem vein.'];
-const next=['Today\'s version: Wildcard, role names, Quota and Deliver, Dom HUD Log, the Server split in two.','Dom HUD: Share, Handlers, Foreman, Assess, Pingle in a hunt round.','Work: Work here, Now, the wrong-tool penalty, version 2 stations, fishing, harvest, cooldown, feeding.','Economy: ATM (Bank, Balance), Workshop payments to the owner\'s Ponifia account, a large sale.','Treasure hunt: the radar with RLV and AnaVision.','Robustness: an expired job, a region restart, two buckets.','Mesh: upload on the test grid and real land impact.'];
-const tested=['29 Nov: server ledger, register, water collect and deliver, dig and mine with the right tool, bucket, debt and repay, reset keeps balances.','30 Nov: the built Worker HUD, all 33 prims and every button.','30 Nov: Worker admin types and stations pages.','1 Dec: scoreboard with names and points, ON/OFF, admin screen mode.','1 Dec: Worker admin new type, edit, points and penalty.','1 Dec: SL sends the licence header to Ponifia (fake key refused).','1 Dec: a serial number survives take, rez, reset, copy and a new owner.','1 Dec: Ponifia bridge refuses with no notecard, a fake licence, and over the daily cap.','2 Dec: Station Updater updated a test station; taking the box mid-update restored the old scripts.','6 Dec: an item makes its own serial number on first rez, registers once and is redeemed once.','6 Dec: step 0 built in SL: Server with coins, Worker admin, Workshop, Dig Site and the new Worker HUD. The alt worked, got an item, rezzed and sold it, and got 3 PingleCoin as coins.','6 Dec: the alt bought a tool in the Workshop with coins (her HUD put it on) and paid her debt with a coin.','7 Dec: with Tricky, adding and using up all eight Ponifia resources works with the real licence.','10 Dec: the alt asked the Dom to own her from her Worker HUD, the Dom accepted; lock, unlock and release work.','10 Dec: every built object updated from git in one round; Cancel job with no job says so.','10 Dec: Dig Site refuses without the tool, a job with the tool gives a find, walking away fails the job.','12 Dec: Dom HUD panel with a real Sub: ownership, Lock, Set debt and Pingle work; a released Sub leaves an empty panel (NO SUB).','12 Dec: a new player\'s Worker HUD shows level 1.','12 Dec: Ponifia Transfer with the licence inside the no-modify script works.','13 Dec: the Worker HUD and the Gimp HUD shrink to a strip with the - button and open again on a touch.'];
+const working=['Worker HUD for players (6 Dec, built in SL and finds the server; minimize tested in SL 13 Dec, other buttons not played yet): one texture, level and title instead of points, debt with a bar of how much of a PingleCoin penalty is paid, Work here, Progress, Cancel job, Tools (from the #RLV folder), Feed, Hunt and Ownership.','Dom HUD (6 Dec; ownership, lock, unlock and release tested in SL 10 Dec; the panel with her name, lock and debt, and Set debt and Pingle tested in SL 12 Dec; the rest sandbox only): a Sub asks the Dom to own her (Ownership), the Dom accepts; lock and unlock her HUD, release (and clear her debt), set debt, assess, penalty log, Pingle, Handlers, share and quota (12 Dec, sandbox only). A Foreman (group tag) can take over when a Dom is gone. Running away is punished.','Economy: adding and using up all eight Ponifia resources works with the real licence. ATM built (7 Dec) and set up in SL (14 Dec): the menu works, but Ponifia refuses the licence key; to debug later. The Dom\'s share of a Sub\'s sale is built too.','Mesh (14 Dec): uploaded and in use: Server, Dig Site, Workshop, ATM, Crate, Feed trough, Carrot field, Mine, Jetty, the four tools, gold nugget, carrot, coal and six fish. Next: gemstones, apples, carrot bunch. Still to make: Pingle Coin (the owner), old coin, clay pot, Worker Hoe, old boot, apple tree, gold and gem vein.'];
+const next=['Today\'s version: Wildcard, role names, Quota and Deliver, Dom HUD Log, the Server split in two.','Dom HUD: Share, Handlers, Foreman, Assess, Pingle in a hunt round.','Work: Work here, Now, the wrong-tool penalty, version 2 stations, fishing, harvest, cooldown, feeding.','Economy: ATM (Bank, Balance), Workshop payments to the owner\'s Ponifia account, a large sale.','Treasure hunt: the radar with RLV and AnaVision.','Robustness: an expired job, a region restart, two buckets.','Stations: Mine and Jetty (fishing), the Feed trough, the Crate; the ATM once the Ponifia key works.'];
+const tested=['29 Nov: server ledger, register, water collect and deliver, dig and mine with the right tool, bucket, debt and repay, reset keeps balances.','30 Nov: the built Worker HUD, all 33 prims and every button.','30 Nov: Worker admin types and stations pages.','1 Dec: scoreboard with names and points, ON/OFF, admin screen mode.','1 Dec: Worker admin new type, edit, points and penalty.','1 Dec: SL sends the licence header to Ponifia (fake key refused).','1 Dec: a serial number survives take, rez, reset, copy and a new owner.','1 Dec: Ponifia bridge refuses with no notecard, a fake licence, and over the daily cap.','2 Dec: Station Updater updated a test station; taking the box mid-update restored the old scripts.','6 Dec: an item makes its own serial number on first rez, registers once and is redeemed once.','6 Dec: step 0 built in SL: Server with coins, Worker admin, Workshop, Dig Site and the new Worker HUD. The alt worked, got an item, rezzed and sold it, and got 3 PingleCoin as coins.','6 Dec: the alt bought a tool in the Workshop with coins (her HUD put it on) and paid her debt with a coin.','7 Dec: with Tricky, adding and using up all eight Ponifia resources works with the real licence.','10 Dec: the alt asked the Dom to own her from her Worker HUD, the Dom accepted; lock, unlock and release work.','10 Dec: every built object updated from git in one round; Cancel job with no job says so.','10 Dec: Dig Site refuses without the tool, a job with the tool gives a find, walking away fails the job.','12 Dec: Dom HUD panel with a real Sub: ownership, Lock, Set debt and Pingle work; a released Sub leaves an empty panel (NO SUB).','12 Dec: a new player\'s Worker HUD shows level 1.','12 Dec: Ponifia Transfer with the licence inside the no-modify script works.','13 Dec: the Worker HUD and the Gimp HUD shrink to a strip with the - button and open again on a touch.','14 Dec: a friend dug at the Dig Site, sold two old coins and got PingleCoin; the owner played and sold with own items.','14 Dec: the Carrot field gave a carrot and the Mine gave coal.'];
 const findings=[['30 Nov SL','Worker admin panel has a large empty area.','Look at design and function'],['1 Dec sandbox','Treasure hunt Stop gave no answer when no round runs.','Fixed in code 7 Dec; not played in SL'],['30 Nov SL','Worker admin Choose gave no dialog once.','Not seen again; check'],['6 Dec build','Penalty events 2, 3, 8 and 10 can be set but are not used yet.','They need water, the anti-AFK link, deadlines and feeding duty'],['6 Dec build','The Server was getting full (about 79 % of its script memory in the sandbox).','12 Dec: split in two (water and hunt moved out), about 54 % in the sandbox; check in SL'],['6 Dec sandbox','The sandbox cannot test a worn item hearing the HUD, or RLVa naming itself.','Three tests wait for the sandbox']];
 const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
 document.getElementById('working').innerHTML=li(working);
