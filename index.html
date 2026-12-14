@@ -319,7 +319,8 @@ const build=[
  ['Mesh','Worker Hoe for the Carrot field (owner, 14 Dec)','make'],
  ['Mesh','Jetty: uploaded (14 Dec); a textured prim is the fishing station for now','done'],
  ['Mesh','Feed trough: uploaded with the owner\'s PBR (14 Dec); to fix: feed is face 1, sides too thin','done'],
- ['Animation','Worker Harvest, Fish Wait, Fish Cast, Fish Pull, Feed, Pump, Carry Bucket, Pour, Hunt Dig (drafts)','draft'],
+ ['Animation','Worker Harvest: in the Carrot field, works in SL (14 Dec). Worker Feed: in the Gimp HUD, slowed to 5.5 s (14 Dec)','done'],
+ ['Animation','Fish Wait, Fish Cast, Fish Pull, Pump, Carry Bucket, Pour, Hunt Dig (drafts)','draft'],
  ['Sound','Water splash for fishing','made'],
  ['Sound','Plop on a bite, clonk for the old boot, chime for the goldfish','idea'],
  ['Mesh','Well (AI draft, plain and PBR versions approved) and Worker Bucket','ok']]],
@@ -378,7 +379,7 @@ const ideas=[
 ['Away from home',['The Dom sends the Sub to other sims; her HUD rezzes a temporary work station where rezzing is allowed, and brings the work home to the Server.']],
 ['Limits',['Hard limits set by the sub.']],
 ['Progress and fun',['Badges and titles: "First spill".','Danger zone with a wobbling walk.','Task chains: a mistake restarts the part.','Penalty jobs with teleport.','Rent a compass or minimap in the HUD.']],
-['Sound',['Short sound for each job.','Plop on a bite, clonk for the old boot, chime for the goldfish.','Sound on/off and volume, low by default.']]];
+['Sound',['Sound field in the job type, next to Animation: the station plays it while the worker works (hoeing, pick on stone, spade, splash) (14 Dec).','A clink when PingleCoin is paid; a sound for a rare find (14 Dec).','Short sound for each job.','Plop on a bite, clonk for the old boot, chime for the goldfish.','Sound on/off and volume, low by default.']]];
 document.getElementById('ideaGrid').innerHTML=ideas.map(g=>`<div class="note"><span class="pill i">Idea</span><h3>${esc(g[0])}</h3><ul>${li(g[1])}</ul></div>`).join('');
 
 const views=['overview','parts','games','build','status','decisions','ideas','people'];
