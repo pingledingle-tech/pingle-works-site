@@ -239,7 +239,9 @@ nav details summary{list-style:none}#games .note img,#parts .note img{object-fit
 @media(max-width:600px){.pill{white-space:normal}.stack td{min-height:2em}.btn{flex-shrink:0}.art img{width:104%;margin-inline:-2%}nav a{font-size:16px}} 
 #parts .scroll, #status .scroll {max-width:100%}
 nav summary{list-style-type:none}.brand svg{flex-shrink:0}
-#angles{display:flex;flex-wrap:wrap;gap:.5rem} #angles button[aria-pressed=true]{background:#164737;color:white}</style>
+#angles{display:flex;flex-wrap:wrap;gap:.5rem} #angles button[aria-pressed=true]{background:#164737;color:white}
+#manual .manual-layout{display:grid;grid-template-columns:minmax(185px,1fr) minmax(0,3fr);gap:24px;align-items:start}#manual .manual-menu{position:sticky;top:12px;max-height:85vh;overflow:auto}#manual .manual-menu a{display:block;padding:5px 0;font-size:14px}#manual .manual-article h3{margin:24px 0 12px;font-size:28px}#manual .manual-article h4{margin:25px 0 10px;font-size:22px}#manual .manual-article h5{margin:21px 0 8px;font-size:17px}#manual .manual-article pre{padding:14px;background:#edf1e7;border-radius:8px;overflow:auto;white-space:pre-wrap}#manual .manual-article li{margin-bottom:5px}#manual .manual-article hr{border:0;border-top:1px solid var(--line);margin:22px 0}#manual .manual-article h3,#manual .manual-article h4,#manual .manual-article h5{scroll-margin-top:20px}@media(max-width:760px){#manual .manual-layout{display:block}#manual .manual-menu{position:static;max-height:none;margin-bottom:20px}}
+</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -247,7 +249,7 @@ nav summary{list-style-type:none}.brand svg{flex-shrink:0}
 <a class="brand" href="#overview" aria-label="Pingle Works home"><svg viewBox="0 0 48 48" width="43" height="43" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#ffc568"/><circle cx="24" cy="24" r="19" fill="none" stroke="#86571d" stroke-width="1.7" stroke-dasharray="1.6 2.3"/><path fill="none" stroke="#193d34" stroke-width="3.3" d="M15 13l18 22M12 19q4-7 12-8M15 35l16-20M28 13l5 4q7-8-5-4Z"/><path fill="#193d34" d="M11 33l5-6 6 5-5 6-7 1z"/></svg>Pingle Works</a>
 <button class="hamb" aria-controls="nav" aria-expanded="false">Menu ☰</button>
 <nav id="nav" aria-label="Main">
-<a href="#overview">Overview</a><a href="#games">Activities</a><a href="#gallery">Mesh gallery</a><a href="#winter">Winter</a><a href="#status">Status</a>
+<a href="#overview">Overview</a><a href="#games">Activities</a><a href="#gallery">Mesh gallery</a><a href="#winter">Winter</a><a href="#manual">Manual</a><a href="#status">Status</a>
 <details id="more"><summary>Project</summary><div><a href="#parts">Parts &amp; economy</a><a href="#build">Build list</a><a href="#decisions">Decisions</a><a href="#ideas">Ideas</a><a href="#people">People</a></div></details>
 </nav></div></header>
 <main class="wrap">
@@ -428,6 +430,598 @@ nav summary{list-style-type:none}.brand svg{flex-shrink:0}
 <div id="buildSteps"></div>
 </section>
 
+<section id="manual" hidden><h2>Game manual</h2><p class="lead">Complete Pingle Works guide for players, Doms, Foremen and game owners. Updated 20 Dec 2026. The Winter Services expansion is sandbox-tested; see Status for in-world confirmation.</p><div class="manual-layout"><aside class="note manual-menu"><h3>Contents</h3><a href="#manual/1-words-you-need">1. Words you need</a><a href="#manual/2-before-you-start">2. Before you start</a><a href="#manual/3-pingle-works">3. Pingle Works</a><a href="#manual/31-the-game-in-one-minute">3.1 The game in one minute</a><a href="#manual/32-quick-start-for-a-new-player">3.2 Quick start for a new player</a><a href="#manual/33-working-at-a-station">3.3 Working at a station</a><a href="#manual/34-items-pinglecoin-and-debt">3.4 Items, PingleCoin and debt</a><a href="#manual/35-buying-in-the-workshop">3.5 Buying in the Workshop</a><a href="#manual/35a-carrying-goods-in-a-crate">3.5a Carrying goods in a crate</a><a href="#manual/36-carrying-water">3.6 Carrying water</a><a href="#manual/37-feeding-ponies">3.7 Feeding ponies</a><a href="#manual/37a-clearing-snow-winter-jobs">3.7a Clearing snow (winter jobs)</a><a href="#manual/38-treasure-hunt">3.8 Treasure hunt</a><a href="#manual/39-levels-and-titles">3.9 Levels and titles</a><a href="#manual/310-penalties">3.10 Penalties</a><a href="#manual/310a-the-wildcard">3.10a The Wildcard</a><a href="#manual/311-being-owned-the-sub">3.11 Being owned (the Sub)</a><a href="#manual/312-the-dom-hud">3.12 The Dom HUD</a><a href="#manual/313-setting-up-the-game">3.13 Setting up the game</a><a href="#manual/314-problems-and-answers">3.14 Problems and answers</a><a href="#manual/315-what-is-tested-in-second-life">3.15 What is tested in Second Life</a></aside><article class="note manual-article"><h3 id="manual-1-words-you-need">1. Words you need</h3>
+<p><strong>Second Life words</strong></p>
+<div class="scroll"><table><thead><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><strong>Prim</strong></td><td>One building block in Second Life, for example a box.</td></tr>
+<tr><td><strong>Link / linkset</strong></td><td>Several prims joined into one object. The last one you select before linking (Ctrl+L) is the <strong>root prim</strong>. Scripts go in the root prim unless this manual says otherwise.</td></tr>
+<tr><td><strong>Contents</strong></td><td>The inventory inside an object. In the Build window, open the <strong>Content</strong> tab. Scripts, textures, animations and notecards go here.</td></tr>
+<tr><td><strong>Script</strong></td><td>A small program inside an object. The files ending in <code>.lsl</code> are scripts.</td></tr>
+<tr><td><strong>Notecard</strong></td><td>A text note inside an object. Some scripts read their settings from a notecard.</td></tr>
+<tr><td><strong>HUD</strong></td><td>An object you wear on your screen instead of on your body (right-click &gt; Attach to HUD). Only you see it.</td></tr>
+<tr><td><strong>Touch</strong></td><td>Click on an object. Most tools open a menu (a blue dialog box) when touched.</td></tr>
+<tr><td><strong>Rez</strong></td><td>Drag an object from your inventory onto the ground.</td></tr>
+<tr><td><strong>UUID</strong></td><td>A long ID like <code>1a2b3c4d-...</code>. Every object and avatar has one.</td></tr>
+<tr><td><strong>Owner / creator</strong></td><td>The owner is who has the object now. The creator is who made it. The game only trusts objects made by the game owner.</td></tr>
+<tr><td><strong>RLV</strong></td><td>A viewer feature (RLV or RLVa) that lets scripts control your avatar, for example keep a HUD on or blind you. Turn it on in the viewer's settings.</td></tr>
+</tbody></table></div>
+<p><strong>Pingle Works words</strong></p>
+<div class="scroll"><table><thead><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><strong>Worker</strong></td><td>Every player. You work at stations and earn goods.</td></tr>
+<tr><td><strong>Station</strong></td><td>A place to work: a dig site, a mine, a field, a fishing spot, or a well and a trough for water.</td></tr>
+<tr><td><strong>Job</strong></td><td>One round of work at a station, for example 30 seconds of digging.</td></tr>
+<tr><td><strong>Find</strong></td><td>What a job gives you. A good find is a real <strong>item</strong> in your inventory (a gold nugget, a carrot). A poor find (stone, dirt) is only a message.</td></tr>
+<tr><td><strong>PingleCoin (PC)</strong></td><td>The game's money. Real coin objects worth 1, 5, 10 and 50. No real L$.</td></tr>
+<tr><td><strong>Debt</strong></td><td>PingleCoin you owe the game, from penalties or set by your Dom. Shown in red on your HUD.</td></tr>
+<tr><td><strong>Level and title</strong></td><td>How far you have come, for example &quot;Level 3: Miner&quot;. It grows with your work.</td></tr>
+<tr><td><strong>Dom</strong></td><td>A player who owns a worker.</td></tr>
+<tr><td><strong>Sub</strong></td><td>A worker owned by a Dom.</td></tr>
+<tr><td><strong>Handler</strong></td><td>A helper a Dom chooses. A Handler may do almost everything the Dom can.</td></tr>
+<tr><td><strong>Foreman</strong></td><td>Staff of the place where the game runs. A Foreman can take over a Sub when the Dom is away.</td></tr>
+<tr><td><strong>Independent</strong></td><td>A worker without a Dom.</td></tr>
+<tr><td><strong>Quota</strong></td><td>Goods a Dom wants from a Sub, for example 10 carrots.</td></tr>
+<tr><td><strong>Share</strong></td><td>How much of a Sub's sales the Sub keeps. The rest goes to the Dom.</td></tr>
+<tr><td><strong>Wildcard</strong></td><td>Three hidden cards: one may be good, the others are penalties.</td></tr>
+</tbody></table></div>
+<p>The game owner can give some roles other names (3.13.2). Your HUD then shows those names.</p>
+<hr>
+<h3 id="manual-2-before-you-start">2. Before you start</h3>
+<ul>
+<li><strong>Put a script into an object:</strong> select the object, open <strong>Build</strong> &gt; <strong>Content</strong>, press <strong>New Script</strong>, open it, delete everything in it, paste the whole script from this repository, and press <strong>Save</strong>. Rename the script to the file name without <code>.lsl</code>.</li>
+<li><strong>Upload textures and sounds</strong> with the same name as the file, without <code>.png</code> or <code>.wav</code>. Then drag them into the object's Contents.</li>
+<li><strong>Same owner, same region:</strong> objects that work together (server, stations, shop, scoreboard) must have the same owner and be in the same region.</li>
+<li><strong>RLV:</strong> players should have RLV or RLVa on. Without it the game still works, but a Dom cannot lock the HUD and the treasure hunt vision does not change.</li>
+</ul>
+<hr>
+<h3 id="manual-3-pingle-works">3. Pingle Works</h3>
+<p>Much of this is not tested in Second Life yet. <a href="#manual/315-what-is-tested-in-second-life">3.15</a> shows what is.</p>
+<h4 id="manual-31-the-game-in-one-minute">3.1 The game in one minute</h4>
+<p>Pingle Works is a work and trade game. You wear the <strong>Worker HUD</strong> and work at stations: dig, mine, harvest, fish and carry water. Work gives you real items, such as a gold nugget or a carrot. You sell items for <strong>PingleCoin</strong>, and use the coins to pay debt and buy better tools in the <strong>Workshop</strong>. The more you work, the higher your level and title.</p>
+<p>A <strong>Dom</strong> can own you. The Dom sets your debt, asks for a quota of goods, takes a share of your sales, locks your HUD on and can punish you. Doing badly costs PingleCoin debt: cancelling a job, using the wrong tool, running away.</p>
+<p>It all runs without the game owner being online.</p>
+<pre><code>
+   Worker admin (game owner)      Dom HUD (Dom, Handlers)
+                 \              /
+  Worker HUD ----- Server ----- Scoreboard
+  (every worker)   |     |     \
+              Stations  Shop  Treasure hunt
+</code></pre>
+<p>The <strong>Server</strong> is the heart. It remembers every worker, debt, level, who owns whom and every item and coin. Everything else talks to it.</p>
+<h4 id="manual-32-quick-start-for-a-new-player">3.2 Quick start for a new player</h4>
+<ol>
+<li>Get a <strong>Worker HUD</strong> from the game owner and wear it (it attaches to your screen). It says &quot;Found the Server.&quot; and, the first time, &quot;You are now registered as a worker. Welcome!&quot;</li>
+<li>Go to the <strong>Workshop</strong> and take your <strong>Free tool</strong>.</li>
+<li>Press <strong>Tools</strong> on your HUD and choose the tool to wear it.</li>
+<li>Go to a station that fits your tool. Stand close (within 2.5 m) and press <strong>Work here</strong>.</li>
+<li>Wait for the job to finish. Stay close and keep the tool on.</li>
+<li>A good find comes into your inventory. Rez it, touch it and press <strong>Sell</strong> to get PingleCoin.</li>
+</ol>
+<p>The <strong>-</strong> in the top right corner of the Worker HUD makes it a small strip with only your rank, debt and job. Touch the strip to make the HUD big again.</p>
+<h4 id="manual-33-working-at-a-station">3.3 Working at a station</h4>
+<p>Every station shows what job it is and which tool it needs (for example <code>Worker Pickaxe</code>).</p>
+<ul>
+<li><strong>Start a job</strong> in one of three ways: touch the station, sit on it, or press <strong>Work here</strong> on your HUD.</li>
+<li><strong>Stay</strong> within reach with the tool on until the job is done. If you walk away, the job fails and nothing is paid (&quot;Job failed&quot;).</li>
+<li><strong>One job at a time.</strong> A second station says no while your first job runs.</li>
+<li><strong>The wrong tool</strong> can give a penalty (see 3.10).</li>
+<li><strong>Fishing:</strong> wait for the bite, then press <strong>Pull!</strong> within 5 seconds.</li>
+<li><strong>Cancel job</strong> on your HUD stops the job. It costs the cancel penalty and gives you a teasing line.</li>
+</ul>
+<p><strong>What a job gives.</strong> Each job type has a list of finds. Some are common and worth nothing (stone, dirt), some are rare and worth a lot (a golden carrot). A find with points is a real item in your inventory. A find with no points is only a message.</p>
+<h4 id="manual-34-items-pinglecoin-and-debt">3.4 Items, PingleCoin and debt</h4>
+<p><strong>Items.</strong> Rez an item and touch it:</p>
+<div class="scroll"><table><thead><tr><th scope="col">Button</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td><strong>Sell</strong></td><td>Only at the Workshop (within 10 m). You get 1 PingleCoin per point the item is worth. If you have debt, the coins pay the debt first. The item disappears.</td></tr>
+<tr><td><strong>Deliver</strong></td><td>Only for a Sub: gives the item to your Dom. It counts toward your quota, and its value goes to your Dom as coins.</td></tr>
+<tr><td><strong>Info</strong></td><td>Says what it is and what it is worth.</td></tr>
+<tr><td><strong>Bank</strong></td><td>Puts the item in the bank, if the game has an ATM (3.13.12).</td></tr>
+<tr><td><strong>Crate</strong></td><td>Puts the item in your worn crate (within 3 m). See 3.5a.</td></tr>
+<tr><td><strong>Feed trough</strong></td><td>Only carrots and apples: puts it in a feed trough (within 3 m) for the ponies.</td></tr>
+<tr><td><strong>Close</strong></td><td>Closes the menu.</td></tr>
+</tbody></table></div>
+<p>An item can only be sold once. Every item has its own serial number, so copies are refused.</p>
+<p><strong>PingleCoin.</strong> Coins come in 1, 5, 10 and 50. You can give them to others from your inventory like any object. Rez a coin and touch it:</p>
+<div class="scroll"><table><thead><tr><th scope="col">Button</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td><strong>Pay debt</strong></td><td>Pays your debt. A coin worth more gives the rest back as coins.</td></tr>
+<tr><td><strong>Pay shop</strong></td><td>Pays for something you chose in the Workshop (3.5).</td></tr>
+<tr><td><strong>Info</strong></td><td>Says what the coin is worth.</td></tr>
+<tr><td><strong>Bank</strong></td><td>Puts the coin in the bank, if the game has an ATM.</td></tr>
+</tbody></table></div>
+<p><strong>Debt</strong> comes from penalties (3.10) or from your Dom. It shows in red next to the PingleCoin on your HUD. The bar shows how much of a penalty you have paid.</p>
+<h4 id="manual-35-buying-in-the-workshop">3.5 Buying in the Workshop</h4>
+<ol>
+<li>Touch the shop. It lists what it sells, 5 things per page.</li>
+<li>Choose a number. The shop says the price.</li>
+<li>Rez coins and press <strong>Pay shop</strong> on each coin until it is paid. A coin worth more gives change.</li>
+<li>The shop gives you the thing. A tool goes into your <code>#RLV</code> folder, so <strong>Tools</strong> on your HUD finds it.</li>
+</ol>
+<p><strong>Free tool</strong> gives every new player one starter tool, once. <strong>Cancel purchase</strong> gives back what you paid, as coins.</p>
+<h4 id="manual-35a-carrying-goods-in-a-crate">3.5a Carrying goods in a crate</h4>
+<p>A crate holds up to 10 goods. Wear it, and carry the goods from where you work to the Workshop.</p>
+<ol>
+<li>Rez a good next to you, touch it and press <strong>Crate</strong>. It goes into the crate.</li>
+<li>A crate with goods is heavy: you cannot run, fly or teleport, and you cannot take it off.</li>
+<li>At the Workshop, touch the crate and press <strong>Unload</strong>. You are paid for all the goods, like a sale.</li>
+</ol>
+<div class="scroll"><table><thead><tr><th scope="col">Button</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td><strong>Unload</strong></td><td>At the Workshop: sells everything in the crate.</td></tr>
+<tr><td><strong>Contents</strong></td><td>Says what is in the crate.</td></tr>
+<tr><td><strong>Dump</strong></td><td>Throws the goods away. They are lost, and the crate is light again. Asks first.</td></tr>
+<tr><td><strong>Close</strong></td><td>Closes the menu.</td></tr>
+</tbody></table></div>
+<h4 id="manual-36-carrying-water">3.6 Carrying water</h4>
+<p>Some places have a water source (a well) and a delivery point (a trough).</p>
+<ol>
+<li>Touch the source. Wait at least 5 seconds.</li>
+<li>Walk to the delivery point and touch it within 10 minutes.</li>
+<li>The delivery pays PingleCoin (your debt first, then coins).</li>
+</ol>
+<p>If the game owner has turned on <strong>Bucket needed</strong>, you must wear the Worker Bucket. It shows water when it is full.</p>
+<h4 id="manual-37-feeding-ponies">3.7 Feeding ponies</h4>
+<p>You can feed a pony a carrot or an apple you have found.</p>
+<ul>
+<li><strong>From the HUD:</strong> stand near the pony, wear the carrot or apple, press <strong>Feed</strong> and choose the pony from the list. The food is eaten.</li>
+<li><strong>On the ground:</strong> rez the carrot or apple. The pony touches it and eats it.</li>
+<li><strong>In the feed trough:</strong> rez the carrot or apple next to the trough and press <strong>Feed trough</strong> on it. The trough holds up to 10. A pony touches the trough and eats one.</li>
+</ul>
+<h4 id="manual-37a-clearing-snow-winter-jobs">3.7a Clearing snow (winter jobs)</h4>
+<p><strong>Beach sand and gritting.</strong> Install the beach gritter kit. Link the named hopper and disc behind the existing cart and put <code>CartGritter</code> in the hopper. Place <code>SandPoint</code> in a separate bin on the beach. From the cart seat, park within 5 m, switch the gritter off and touch the bin to fill it. Touch the hopper to arm the gritter. It dispenses on movement and pauses when stopped. The default is 80 m per load. To adjust it, add a notecard named <code>Gritter config</code> in the hopper with <code>CartGritter</code>. Use the sample: <code>capacity</code> (1–2000 standard-rate metres), <code>dose_percent</code> (10–500) and <code>particles</code> (1–8). Saving the card stops spreading, reloads settings and keeps the remaining sand. Double dosage halves the range. A shared depot owned by someone else must be paired by putting its root key in the hopper description. The visual spreader does not change road friction.</p>
+<p>The original snow jobs pay like any other job, and the snow comes back after a while. Winter Services adds optional payment per stretch or patch, ice and assigned routes.</p>
+<p><strong>Ploughing the road (Snow road).</strong> Orange snow poles mark the road. Everyone on the road, the driver and every pony, wears her own <strong>Worker HUD</strong>; without it the post says &quot;Wear your Worker HUD to work here.&quot; If you take it off while you plough, you earn nothing more (what you earned stays paid).</p>
+<ol>
+<li>Sit in a cart (any cart), or wear the <strong>Worker Snow Plough</strong> if you pull it on foot.</li>
+<li>Touch the start post (the snow pole with the hover text), or press <strong>Work here</strong> on your HUD.</li>
+<li>Others can join while you plough: sit in the same cart, or walk within 4 m of it (the pony), and touch the post.</li>
+<li>Drive over the whole road before the time runs out. Snow banks grow beside the cleared road.</li>
+<li>A clear road completes the ordinary job for members whose HUD still answers. Without winter pay, a timeout restores the snow and earns no reward.</li>
+<li>A road can have a snow post at each end. A second cart can start its own team at the other end while you plough; you meet in the middle. You hear whether you started the run, started a team or joined one.</li>
+<li>On a road with <strong>winter pay</strong>, every stretch you plough queues payment for eligible team members in Pingle Coins (debt first, then coins), and work already done stays paid when the time runs out.</li>
+<li>On a road marked <strong>assigned work</strong> you need a <strong>Snow route</strong> from your Dom or a Foreman to start a team. You can always join a team that has one.</li>
+</ol>
+<p><strong>Ice and gritting.</strong> In frost, ploughed stretches turn icy. Drive a gritter cart over them while it spreads sand: the ice is treated, and with winter pay your team is paid for it. A treated road stays free of ice for a while.</p>
+<p><strong>Winter weather and the Winter map.</strong> If the region has a Winter weather object, a storm fills a clear road with snow again and strong wind blows snow back onto ploughed stretches. A Winter map shows every road: touch a marker to see its state.</p>
+<p><strong>Shovelling a roof or a yard (Snow cover).</strong></p>
+<ol>
+<li>Wear the <strong>Worker Snow Shovel</strong>.</li>
+<li>Touch the snow (or sit on it, or <strong>Work here</strong>). Each job takes one patch of snow away.</li>
+<li>When all the snow is gone it says <strong>All clear</strong>. Wait for the next snowfall.</li>
+</ol>
+<h5 id="manual-winter-services-quick-guide">Winter Services quick guide</h5>
+<p>Winter Services is an expansion of the original Snow road and Snow cover jobs. The original cart and shovel jobs were played in SL on 18 Dec. The expansion and its 20 Dec fixes have sandbox evidence only.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Job</th><th scope="col">What you need</th><th scope="col">How to earn</th></tr></thead><tbody>
+<tr><td>Snow road</td><td>Current Worker HUD for every team member; a cart or Worker Snow Plough</td><td>Start near either post, join the team individually, clear the snowy stretches before the shared deadline.</td></tr>
+<tr><td>Snow cover</td><td>Worker HUD and Worker Snow Shovel</td><td>Clear one patch per job until the yard or roof is clear.</td></tr>
+<tr><td>Gritting</td><td>Gritter cart, sand and Worker HUD</td><td>Refill while parked; arm the hopper and drive over ice. Winter pay is optional.</td></tr>
+</tbody></table></div>
+<p><strong>Winter pay:</strong> independent of hidden progression points. Whole PC pay debt first; fractional PC carry forward. A road with the option enabled preserves completed stretches on timeout and queues payment. Payment may arrive later if work is queued or the Server is unavailable. The rates in the example configuration are placeholders; ask the owner which rates apply. A full road clear also completes the ordinary job. Without winter pay, the original time limit and whole-road reward apply.</p>
+<p><strong>Playing as a crew:</strong> each driver and pony wears the current Worker HUD and joins individually. Stand within 6 m of the nearest post to start; a pony joins a cart within 4 m. Up to three teams may work on the shared road, up to four players per team. The road checks HUD responses periodically; a missing response stops future earnings after its short grace period. Remain with the cart throughout the run.</p>
+<p><strong>Assigned routes:</strong> a Dom, Handler or Foreman can assign a route when permitted. On a permit road, an assigned worker or the owner starts the team; other workers join it. Look at the Winter map for road state, then clear the road before any assigned deadline. The owner can set the missed-deadline penalty. Barriers may appear during storms or permitted work; touching a barrier opens it temporarily.</p>
+<p><strong>If something goes wrong:</strong> report the station, approximate time, HUD version and exact chat message to the game owner. Do not reset or delete a station or Server while payment is pending. The 20 Dec code review found additional cases to test before relying on winter pay in production, including interruption during payment, rapid gritting and leaving a crew mid-run.</p>
+<h4 id="manual-38-treasure-hunt">3.8 Treasure hunt</h4>
+<p>A hunt is a round where everyone searches the same area for hidden spots. The game owner starts it.</p>
+<ol>
+<li>On your HUD: <strong>Hunt</strong> &gt; <strong>Join</strong> before the round starts.</li>
+<li>During the round a radar shows on your HUD. With RLV your vision changes: red when you are far away, then yellow, then green close to a spot.</li>
+<li>When you think you are on the spot, press <strong>Hunt</strong> &gt; <strong>Dig</strong> (or touch the radar).</li>
+<li><strong>Leave</strong> takes you out of the round.</li>
+</ol>
+<p>A find gives points and coins. Finding nothing can cost a penalty, if the owner set one. Now and then the radar lies for a few seconds: &quot;You got pingled!&quot; A Dom can also pingle you on purpose.</p>
+<p>The blindness lifts when the round ends, a minute after the round at the latest, or when you take the HUD off.</p>
+<h4 id="manual-39-levels-and-titles">3.9 Levels and titles</h4>
+<p>Your work earns hidden points. You never see them, only your level and title. These are the normal levels:</p>
+<div class="scroll"><table><thead><tr><th scope="col">Level</th><th scope="col">Title</th><th scope="col">Points</th></tr></thead><tbody>
+<tr><td>1</td><td>Newcomer</td><td>from 0</td></tr>
+<tr><td>2</td><td>Digger</td><td>100</td></tr>
+<tr><td>3</td><td>Miner</td><td>300</td></tr>
+<tr><td>4</td><td>Expert</td><td>600</td></tr>
+<tr><td>5</td><td>Master</td><td>1000</td></tr>
+</tbody></table></div>
+<p>Doing the same job again and again gives fewer points (fatigue), so variety pays. Your level stays with you, also when you change Dom.</p>
+<p><strong>Assessment:</strong> at 500 points, the game owner, a Reviewer or your Dom can assess you: <strong>Pass</strong> or <strong>Retry</strong>. <strong>Progress</strong> on your HUD shows the result.</p>
+<h4 id="manual-310-penalties">3.10 Penalties</h4>
+<p>A penalty adds PingleCoin debt. The game owner decides how much for each kind (0 means no penalty). These are used now:</p>
+<div class="scroll"><table><thead><tr><th scope="col">Penalty</th><th scope="col">When</th></tr></thead><tbody>
+<tr><td>Cancel a job</td><td>You press <strong>Cancel job</strong>.</td></tr>
+<tr><td>Leave the work area</td><td>You walk away from a station during a job.</td></tr>
+<tr><td>HUD off in a job</td><td>You take the Worker HUD off during a job and stay in the region (the server waits 15 seconds).</td></tr>
+<tr><td>Sell goods the Dom wanted</td><td>A Sub sells an item their Dom wants before the quota is met.</td></tr>
+<tr><td>Use the wrong tool</td><td>You start a job with the wrong tool.</td></tr>
+<tr><td>Run away</td><td>A locked Sub logs in without RLV (3.11). Twice as much the second time, three times the third.</td></tr>
+<tr><td>No find (treasure hunt)</td><td>A hunt round ends and you found nothing.</td></tr>
+<tr><td>Wildcard</td><td>A Wildcard card adds debt (3.10a).</td></tr>
+<tr><td>Miss a deadline</td><td>An assigned Snow route expires; penalty event 8, configurable by the owner. Winter Services sandbox only.</td></tr>
+</tbody></table></div>
+<p>A logout, crash or region restart gives no penalty, and leaving the region during a job does not either. Your Dom can see your last penalties (<strong>Log</strong>).</p>
+<h4 id="manual-310a-the-wildcard">3.10a The Wildcard</h4>
+<p><strong>What it is:</strong> a gamble with three hidden cards, <strong>I</strong>, <strong>II</strong> and <strong>III</strong>. You pick one, and it happens to you.</p>
+<p><strong>Draw yourself:</strong> Worker HUD &gt; <strong>Wildcard</strong> &gt; <strong>Draw</strong>.</p>
+<ul>
+<li>It costs 50 PingleCoin, added to your debt. Nobody gets the coins: you must earn them back.</li>
+<li>One card is good, two are penalties.</li>
+<li>Pick a card within 60 seconds. If time runs out, <strong>all three</strong> happen.</li>
+</ul>
+<p><strong>Forced draw by a Dom:</strong> see 3.12. All three cards are penalties, and it costs you nothing more.</p>
+<p>What a card can do: more or less debt, a heavier or lighter quota (only if you have a quota), a gift of PingleCoin, your Worker HUD locked for some minutes (it unlocks by itself), or an order, for example to kneel. Your Dom always hears what you got.</p>
+<h4 id="manual-311-being-owned-the-sub">3.11 Being owned (the Sub)</h4>
+<p><strong>Ask a Dom to own you</strong></p>
+<ol>
+<li>Stand within 10 m of the Dom.</li>
+<li>On your Worker HUD: <strong>Ownership</strong>, then choose the Dom.</li>
+<li>The Dom accepts or declines on the Dom HUD. Your HUD tells you the answer.</li>
+</ol>
+<p><strong>What your Dom can do</strong></p>
+<ul>
+<li><strong>Lock</strong> your Worker HUD on, with RLV. You cannot take it off until your Dom (or a Handler or Foreman) presses <strong>Unlock</strong> or <strong>Release</strong>.</li>
+<li>Set your <strong>debt</strong>, give you a <strong>quota</strong>, take a <strong>share</strong> of your sales, <strong>assess</strong> you, read your <strong>penalty log</strong>, <strong>pingle</strong> your radar and force a <strong>Wildcard</strong> draw on you.</li>
+<li>With Pingle Restraints, also leash, gag, blindfold and cuff you (section 6).</li>
+</ul>
+<p><strong>Your quota.</strong> Your Dom asks for a number of one item, for example 10 carrots. Rez the item and press <strong>Deliver</strong>. Selling that item before the quota is met gives a penalty.</p>
+<p><strong>Your share.</strong> When you sell an item, your debt is paid first. Then you keep your share, and the rest goes to your Dom as coins. With no share set, all of it goes to your Dom.</p>
+<p><strong>Running away.</strong> If you are locked and log in without RLV, you are free, but you are a runaway. That gives the Run away penalty, your Dom gets a message, and coins cannot pay your debt until your Dom takes you back (<strong>Take back</strong>). The lock comes back when you log in with RLV again.</p>
+<p><strong>Released.</strong> When your Dom releases you, you play as an Independent again. Your level stays. Your debt stays too, unless your Dom clears it.</p>
+<h4 id="manual-312-the-dom-hud">3.12 The Dom HUD</h4>
+<p><strong>What it is:</strong> the HUD for a Dom and the Dom's Handlers. Wear it and touch it for the menu. The panel version also shows the chosen Sub's name, lock, debt, share and status. Use the two arrows to choose another Sub.</p>
+<p><strong>Main menu</strong></p>
+<div class="scroll"><table><thead><tr><th scope="col">Button</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td><strong>Ownership</strong></td><td>Ownership requests to you. Choose one, then <strong>Accept</strong> or <strong>Decline</strong>. While you wear the HUD, a new request opens by itself.</td></tr>
+<tr><td><strong>My subs</strong></td><td>Your Subs (and the Subs you are Handler for). Choose one for the Sub menu below.</td></tr>
+<tr><td><strong>All subs</strong></td><td>Only for a Foreman: every Sub, so staff can take over when a Dom is gone.</td></tr>
+<tr><td><strong>Wildcard</strong></td><td>For the Sub you chose under <strong>My subs</strong>: <strong>Force draw</strong> (three penalty cards, no fee) and <strong>Cards</strong> (only the Sub's own Dom: turn each card on ■ or off ☐). Dom and Foreman. You always hear the result.</td></tr>
+<tr><td><strong>Snow route</strong></td><td>Assign a winter road and optional deadline to the selected Sub, or choose <strong>No route</strong>. Winter Services sandbox only.</td></tr>
+<tr><td><strong>Restraints</strong></td><td>Only with Pingle Restraints (section 6).</td></tr>
+<tr><td><strong>Close</strong></td><td>Closes the menu.</td></tr>
+</tbody></table></div>
+<p><strong>Sub menu</strong> (after you choose a Sub)</p>
+<div class="scroll"><table><thead><tr><th scope="col">Button</th><th scope="col">What it does</th><th scope="col">Who</th></tr></thead><tbody>
+<tr><td><strong>Lock</strong> / <strong>Unlock</strong></td><td>Locks or unlocks the Sub's Worker HUD (RLV).</td><td>Dom, Handler, Foreman</td></tr>
+<tr><td><strong>Set debt</strong></td><td>Type the Sub's PingleCoin debt.</td><td>Dom, Handler</td></tr>
+<tr><td><strong>Quota</strong></td><td>Type an item and how many, for example <code>carrot 10</code>. <code>0</code> clears it. No deadline.</td><td>Dom, Handler</td></tr>
+<tr><td><strong>Share</strong></td><td>Type how many % of the Sub's sales the Sub keeps (0 to 100).</td><td>Dom only</td></tr>
+<tr><td><strong>Assess</strong></td><td><strong>Pass</strong> or <strong>Retry</strong>, after the Sub has 500 points.</td><td>Dom, Handler</td></tr>
+<tr><td><strong>Log</strong></td><td>The Sub's last penalties.</td><td>Dom, Handler</td></tr>
+<tr><td><strong>Pingle</strong></td><td>The Sub's treasure hunt radar lies for a few seconds.</td><td>Dom, Handler</td></tr>
+<tr><td><strong>Handlers</strong></td><td>Add or remove up to 9 Handlers, chosen from avatars nearby.</td><td>Dom only</td></tr>
+<tr><td><strong>Take back</strong></td><td>Only for a runaway: takes the Sub back.</td><td>Dom, Handler, Foreman</td></tr>
+<tr><td><strong>Release</strong></td><td>Ends the ownership and the lock. <strong>Release</strong> keeps the Sub's debt; <strong>Clear debt</strong> also clears it.</td><td>Dom, Foreman</td></tr>
+</tbody></table></div>
+<p>Every menu has <strong>◀ Back</strong> and <strong>Close</strong>.</p>
+<p>Example quota and share:</p>
+<pre><code>
+carrot 10
+</code></pre>
+<pre><code>
+25
+</code></pre>
+<p>With a share of 25, the Sub keeps 25 % of each sale (after debt), and you get 75 % as coins.</p>
+<h4 id="manual-313-setting-up-the-game">3.13 Setting up the game</h4>
+<p>This part is for the game owner. Build the parts in this order. You need only the first five to play.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Order</th><th scope="col">Part</th><th scope="col">Needed?</th></tr></thead><tbody>
+<tr><td>1</td><td>Server and PingleCoin</td><td>Yes</td></tr>
+<tr><td>2</td><td>Worker admin</td><td>Yes</td></tr>
+<tr><td>3</td><td>Job types, work stations and items</td><td>Yes</td></tr>
+<tr><td>4</td><td>Worker HUD (for players)</td><td>Yes</td></tr>
+<tr><td>5</td><td>Workshop and Crate</td><td>Yes</td></tr>
+<tr><td>6</td><td>Dom HUD</td><td>For owned play</td></tr>
+<tr><td>7</td><td>Water stations and Worker Bucket</td><td>Optional</td></tr>
+<tr><td>8</td><td>Scoreboard</td><td>Optional</td></tr>
+<tr><td>9</td><td>Treasure hunt</td><td>Optional</td></tr>
+<tr><td>10</td><td>ATM</td><td>Optional, needs Ponifia</td></tr>
+<tr><td>11</td><td>Feed trough</td><td>Optional</td></tr>
+<tr><td>12</td><td>Snow stations and Winter Services</td><td>Optional</td></tr>
+</tbody></table></div>
+<p>The scripts are in <code>products/worker/scripts/</code>, the textures in <code>products/worker/graphics/</code> and the sounds in <code>products/worker/sounds/</code>.</p>
+<p><strong>Three rules for everything:</strong></p>
+<ul>
+<li><strong>You must be the creator</strong> of every HUD, coin, item and shop thing. The game only trusts objects made by the creator of the Server.</li>
+<li><strong>One region.</strong> The server, stations, shop and scoreboard must be in the same region and have the same owner.</li>
+<li><strong>Next owner: no modify</strong> on everything you give players (HUDs, bucket, coins, items). A HUD a player can change could get a script that cheats.</li>
+</ul>
+<h5 id="manual-3131-server-and-pinglecoin">3.13.1 Server and PingleCoin</h5>
+<p><strong>What it is:</strong> a box that keeps the whole game. It has no menu; you control it with the Worker admin.</p>
+<ol>
+<li>Rez a box where it can stay. Name it <code>Server</code>.</li>
+<li>Put these scripts in it: <code>Server.lsl</code>, <code>ServerTypes.lsl</code>, <code>ServerCoins.lsl</code>, <code>ServerRoles.lsl</code>, <code>ServerRewards.lsl</code>, <code>ServerWildcard.lsl</code> (the Wildcard) and <code>ServerCrate.lsl</code> (crates).</li>
+<li>Make the four coins: objects named exactly</li>
+</ol>
+<pre><code>
+Pingle Coin 1
+Pingle Coin 5
+Pingle Coin 10
+Pingle Coin 50
+</code></pre>
+<p>Put <code>PingleCoin.lsl</code> in each. Set next owner to no copy, no modify, transfer. Put all four in the server's Contents. You need copy permission on them, because the server gives copies.</p>
+<ol>
+<li>If the game should use a group (for Foremen, or for <strong>Group needed</strong> in 3.13.3), set the server's group to the game's Second Life group. Staff with the group tag <code>Foreman</code> are Foremen.</li>
+</ol>
+<p><strong>Important:</strong> use one server per region, and never copy it: a copy is a new, empty game. When you update scripts, keep the same box: a new box starts with no players.</p>
+<h5 id="manual-3132-your-own-role-names-optional">3.13.2 Your own role names (optional)</h5>
+<p>You can rename the roles players see: Admin, Foreman, Dom, Handler, Sub and Independent. Make a notecard named <code>Role names</code> in the Server, one line per role you want to rename, at most 18 letters per name. Lines starting with <code>#</code> are skipped. Example:</p>
+<pre><code>
+Foreman = Warden
+Dom = Mistress
+Sub = Pet
+</code></pre>
+<p>The server says the names it read in chat. Both HUDs use them in texts and buttons (for example &quot;My pets&quot;); &quot;Dom HUD&quot; keeps its name. The HUDs get the names when they find the server or are worn again. Items still say &quot;Dom&quot;. Not tested in Second Life yet.</p>
+<h5 id="manual-3132a-your-own-wildcard-cards-optional">3.13.2a Your own Wildcard cards (optional)</h5>
+<p>Without a notecard the game uses 9 ready cards. To make your own, put a notecard named <code>Wildcard</code> in the Server, at most 9 lines. Each line is <code>good</code> or <code>bad</code>, the card's name, and what it does:</p>
+<pre><code>
+good | Debt cut | debt -10
+bad | Extra debt | debt 10
+bad | Heavier quota | quota 3
+good | Gift | coins 5
+bad | Locked | lock 15
+bad | Kneel | text Kneel for five minutes.
+</code></pre>
+<div class="scroll"><table><thead><tr><th scope="col">Effect</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td><code>debt 10</code> / <code>debt -10</code></td><td>More or less PingleCoin debt.</td></tr>
+<tr><td><code>quota 3</code> / <code>quota -2</code></td><td>A heavier or lighter quota. Only works when the player has a quota.</td></tr>
+<tr><td><code>coins 5</code></td><td>A gift of PingleCoin (pays debt first).</td></tr>
+<tr><td><code>lock 15</code></td><td>Locks the Worker HUD for 1 to 120 minutes. It unlocks by itself; the Dom can unlock it sooner.</td></tr>
+<tr><td><code>text ...</code></td><td>An order, said to the player and the Dom.</td></tr>
+</tbody></table></div>
+<p>Not tested in Second Life yet.</p>
+<h5 id="manual-3133-worker-admin">3.13.3 Worker admin</h5>
+<p><strong>What it is:</strong> your remote control for the game. Never give it to players.</p>
+<p><strong>Build it</strong></p>
+<ol>
+<li>Rez one flat box and 8 small boxes. Select the small boxes first and the flat box last, then link them (Ctrl+L). The flat box is the root.</li>
+<li>Put these textures in the root: <code>pw_panel_admin</code>, <code>btn_types</code>, <code>btn_stations</code>, <code>btn_points</code>, <code>btn_penalty</code>, <code>btn_prev</code>, <code>btn_pick</code>, <code>btn_next</code>, <code>btn_refresh</code>.</li>
+<li>Put <code>HudLayout.lsl</code> in the root. Open it, set <code>KIND = &quot;admin&quot;</code> at the top and save. It places and textures the boxes, then deletes itself.</li>
+<li>Put <code>AdminCore.lsl</code>, <code>AdminTypes.lsl</code> and <code>AdminWorld.lsl</code> in the root. Attach it to your HUD near the server.</li>
+</ol>
+<p><strong>Use it</strong></p>
+<div class="scroll"><table><thead><tr><th scope="col">Menu</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td><strong>Job types</strong></td><td>Your job types (3.13.4). <strong>New job type</strong>, or choose one to edit or delete.</td></tr>
+<tr><td><strong>Stations</strong></td><td>Every station with its type and distance. Choose one to set its type, make it glow (<strong>Find</strong>) or remove it.</td></tr>
+<tr><td><strong>Points</strong></td><td><strong>Per minute</strong> (points for a minute of work), <strong>Fatigue</strong> (fewer points for the same job again) and <strong>Daily max</strong> (0 is off).</td></tr>
+<tr><td><strong>Penalty</strong></td><td>The penalties (3.10). <strong>Choose</strong> one and type the PingleCoin debt. 0 is off.</td></tr>
+<tr><td><strong>Water routes</strong></td><td><strong>New route</strong>: choose the source, then the delivery point (your objects within 96 m), then type the reward. <strong>Close route</strong>. <strong>Bucket needed</strong> on or off.</td></tr>
+<tr><td><strong>Admins</strong></td><td>Not a menu. To let someone else use the Worker admin, put a notecard named <code>Admins</code> in the Server with her avatar UUID, one per line (at most 10). Give her a copy of the Worker admin to wear. She can do everything except Owner play. Delete her line to take it away.</td></tr>
+<tr><td><strong>Workers</strong></td><td>Choose an avatar nearby: <strong>Set debt</strong>, <strong>Assess</strong> (Pass or Retry), <strong>Reviewer</strong> (someone who may assess too). <strong>Group needed</strong>: a Sub and a Dom must both wear the server's group to make an ownership. <strong>Owner play</strong> (only the game owner sees it, off from the start): you may play with your own items and coins. Turn it off when you do not play.</td></tr>
+</tbody></table></div>
+<h5 id="manual-3134-job-types-and-finds">3.13.4 Job types and finds</h5>
+<p>A job type says what a station does. <strong>Job types</strong> &gt; <strong>New job type</strong> asks, one at a time:</p>
+<div class="scroll"><table><thead><tr><th scope="col">Question</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>Name</td><td><code>Carrot field</code></td></tr>
+<tr><td>Job</td><td><code>DIG</code>, <code>MINE</code>, <code>HARVEST</code> or <code>FISH</code></td></tr>
+<tr><td>Tool name</td><td><code>Worker Sickle</code></td></tr>
+<tr><td>Animation name</td><td>the animation in the station's Contents</td></tr>
+<tr><td>Seconds</td><td><code>30</code></td></tr>
+<tr><td>Difficulty</td><td><code>100</code> (percent; 100 is normal)</td></tr>
+<tr><td>Finds</td><td>see below</td></tr>
+</tbody></table></div>
+<p><strong>Finds</strong> are written as <code>name weight points</code>, separated by commas.</p>
+<ul>
+<li><strong>Name:</strong> what the worker gets. If it has points, you need an item object with that exact name (3.13.6).</li>
+<li><strong>Weight:</strong> how often. The chance is the find's weight divided by all the weights together.</li>
+<li><strong>Points:</strong> what it is worth. 1 point sells for 1 PingleCoin. 0 means it is only a message.</li>
+</ul>
+<p><strong>Simple formula:</strong> chance = weight ÷ (sum of all weights). Make the weights add up to 100, and the weight is the chance in %.</p>
+<p>Examples you can copy:</p>
+<pre><code>
+carrot 95 1, carrot bunch 5 3
+</code></pre>
+<p>95 % a carrot (1 PC), 5 % a carrot bunch (3 PC).</p>
+<pre><code>
+stone 84 0, coal 12 1, gold nugget 3 2, diamond 1 10
+</code></pre>
+<p>A mine: 84 % only stone, 12 % coal (1 PC), 3 % a gold nugget (2 PC), 1 % a diamond (10 PC).</p>
+<pre><code>
+perch 51 1, trout 21 2, pike 11 3, old boot 10 0, gemstone 5 5, goldfish 2 10
+</code></pre>
+<p>A fishing spot with a funny miss (the old boot).</p>
+<p><strong>Good to know:</strong> keep work worth more than luck. Many small finds and a few rare big ones feel best. A find with points must exist as an item in the station, or the worker gets nothing.</p>
+<h5 id="manual-3135-work-stations">3.13.5 Work stations</h5>
+<p><strong>What it is:</strong> any object you choose (a rock, a field, a pond).</p>
+<ol>
+<li>Make the job type first (3.13.4).</li>
+<li>Rez the object. Put <code>StationCore.lsl</code>, <code>StationWork.lsl</code> and <code>StationGoods.lsl</code> (in <code>products/worker/experiments/goods/</code>) in it, and the animation if the type uses one. It shows <strong>New station - touch to set up</strong>.</li>
+<li>Touch it: <strong>Job type</strong>, and choose the type. The text over it now shows the type and the tool.</li>
+<li>Put the items for its finds in it (3.13.6).</li>
+<li>Optional: put one sound in it. It loops while the job runs: <code>pw_hoe</code> in the Carrot field, <code>pw_pick</code> in the Mine, <code>pw_spade</code> in the Dig Site. A fishing station plays <code>pw_splash</code> at the cast and <code>pw_plop</code> at the bite instead, and the animations <code>Worker Fish Cast</code> and <code>Worker Fish Pull</code> if they are in it (with <code>Worker Fish Wait</code> as the type's animation).</li>
+</ol>
+<p>As owner, touching it gives <strong>Job type</strong>, <strong>Info</strong>, <strong>Work</strong> and <strong>■ Sound</strong> (press it to turn the station's sound off, <strong>☐ Sound</strong> turns it on again). You can update the scripts in many stations at once with the Station Updater box (<code>StationUpdater.lsl</code>, with <code>StationUpdateClient.lsl</code> in each station), or from your Masterbox (3.13.13).</p>
+<h5 id="manual-3136-items">3.13.6 Items</h5>
+<p><strong>What it is:</strong> the real goods a station gives, for example a gold nugget.</p>
+<ol>
+<li>Make an object for each find with points, named exactly like the find, for example <code>gold nugget</code>.</li>
+<li>Put <code>WorkerItem.lsl</code> in it. Set next owner to no copy, no modify, transfer.</li>
+<li>Optional, for food (carrot, apple): a notecard <code>Feed lines</code> with the pony's thank-you lines, one per line.</li>
+<li>Put the item in the station that gives it, and in the shop if it is for sale.</li>
+</ol>
+<p>When you, the game owner, work at your own station with <strong>Owner play</strong> on (3.13.3), the station puts the item on the ground in front of you instead of in your inventory. It is ready at once: take it, or touch it to sell it. Copies you make of it count as the same item, so it is paid only once. An item you drag from your own inventory is a master copy and does nothing.</p>
+<h5 id="manual-3137-worker-hud-for-players">3.13.7 Worker HUD (for players)</h5>
+<p><strong>What it is:</strong> the HUD every player wears.</p>
+<p><strong>Build it once, then give copies</strong></p>
+<ol>
+<li>Rez one flat box (the panel) and 29 small boxes (30 prims). Select the small boxes first and the panel last, then link them.</li>
+<li>Put the textures <code>pw_hud_worker</code> and <code>pw_radar</code> and the sound <code>pw_beep</code> in the root. Set their next owner to copy and transfer, or players see &quot;Texture not copiable&quot;.</li>
+<li>Put <code>HudLayout.lsl</code> in the root (leave <code>KIND</code> empty). It builds the HUD and deletes itself. It says the number of prims if you are unsure.</li>
+<li>Add <code>PlayerHUD.lsl</code>, <code>HudTools.lsl</code>, <code>HudDisplay.lsl</code>, <code>HuntRadar.lsl</code> and <code>HuntBlind.lsl</code>.</li>
+<li>Set next owner to no modify (copy and transfer as you like).</li>
+</ol>
+<p>An older HUD without the <strong>-</strong> button: link one new box (keep its name Object) to it, with the HUD as root. <code>HudDisplay</code> makes it the button.</p>
+<p><strong>Optional notecard</strong> <code>Worker HUD</code> in the HUD: teasing lines for <strong>Cancel job</strong>, and how often the radar lies (in %, default 3, 0 is off). <code>#</code> starts a comment. Example:</p>
+<pre><code>
+# Lines when a worker cancels a job
+cancel = Lazy little thing. That will cost you.
+cancel = Back to work, or your debt grows.
+pingled = 5
+</code></pre>
+<p><strong>What players see:</strong> level and title, debt in red next to the PingleCoin, a bar of how much of a penalty is paid, and <strong>Now</strong> (the current job).</p>
+<div class="scroll"><table><thead><tr><th scope="col">Button</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td><strong>Work here</strong></td><td>Starts the job at the station next to you (within 2.5 m).</td></tr>
+<tr><td><strong>Progress</strong></td><td>Level, title, debt, assessment, the job you are doing, and who your Dom is.</td></tr>
+<tr><td><strong>Cancel job</strong></td><td>Stops the job, with a penalty and a teasing line.</td></tr>
+<tr><td><strong>Tools</strong></td><td>Lists your tools from your <code>#RLV</code> folder, wears the one you choose and takes the others off. <strong>Take all off</strong> removes them.</td></tr>
+<tr><td><strong>Feed</strong></td><td>Feed a pony nearby (3.7).</td></tr>
+<tr><td><strong>Hunt</strong></td><td><strong>Join</strong>, <strong>Dig</strong>, <strong>Leave</strong> (3.8).</td></tr>
+<tr><td><strong>Ownership</strong></td><td>Ask a Dom nearby to own you (3.11).</td></tr>
+<tr><td><strong>Wildcard</strong></td><td>Draw three hidden cards (3.10a).</td></tr>
+</tbody></table></div>
+<h5 id="manual-3138-dom-hud">3.13.8 Dom HUD</h5>
+<p>Made by you and given to Doms. Set next owner to no modify.</p>
+<ul>
+<li><strong>Simple:</strong> one box with <code>DomHUD.lsl</code>.</li>
+<li><strong>Panel:</strong> one flat box and 59 small boxes, linked with the flat box last (root). Put the textures <code>pw_hud_dom</code> and <code>pw_hud_dom_cells</code> in the root, then <code>HudLayout.lsl</code>; it builds the panel and removes itself. Then add <code>HudDisplay.lsl</code> and <code>DomHUD.lsl</code>, and <code>DomRestraints.lsl</code> for Pingle Restraints.</li>
+</ul>
+<p>How to use it: 3.12.</p>
+<h5 id="manual-3139-workshop">3.13.9 Workshop</h5>
+<ol>
+<li>Rez an object in the same region as the Server and name it <code>Workshop</code>. Put <code>ShopCore.lsl</code> in it.</li>
+<li>Put the things to sell in its Contents: tools (for example <code>Worker Sickle</code>) and items. You need copy permission on them. Set next owner to no copy, no modify, transfer. At most 30 things.</li>
+<li>Prices: touch it as owner (<strong>Prices</strong>, <strong>Starter tool</strong>), or put a notecard <code>Shop prices</code> in it. The notecard is then the one place for prices:</li>
+</ol>
+<pre><code>
+# price in PingleCoin; 0 or left out = double the item's points
+Worker Sickle = 5
+Worker Pickaxe = 8
+starter = Worker Shovel
+</code></pre>
+<p>Loose items can only be sold within 10 m of the Workshop, so keep the name <code>Workshop</code>.</p>
+<p><strong>Crate:</strong> take the crate mesh, name it <code>Crate</code> and put <code>WorkerCrate.lsl</code> in it. Optional, in its Contents: the animations <code>Worker Carry Crate</code>, <code>Worker Load Crate</code>, <code>Worker Unload Crate</code>, <code>Worker Dump Crate</code> and the sounds <code>pw_crate_load</code>, <code>pw_crate_unload</code>, <code>pw_crate_dump</code>. Set next owner to no copy, no modify, transfer. Give it to players, or put it in the Workshop to sell.</p>
+<h5 id="manual-31310-water-stations-and-worker-bucket-optional">3.13.10 Water stations and Worker Bucket (optional)</h5>
+<p><strong>Water stations</strong></p>
+<ol>
+<li>Rez two objects with clear names, for example <code>Water Well</code> and <code>Water Trough</code>. Put <code>Workstation.lsl</code> in both. Each says &quot;Found worker server&quot;.</li>
+<li>Worker admin: <strong>Water routes</strong> &gt; <strong>New route</strong>. Choose the well, then the trough, then type the reward, for example <code>10</code>. The reward is paid in PingleCoin.</li>
+<li>Optional: put one sound in each station. It plays when water is collected or delivered.</li>
+<li>A well with a crank and rope: type <code>crank</code> in the well's Description. Without it the worker uses a lever pump.</li>
+</ol>
+<p><strong>Worker Bucket</strong></p>
+<ol>
+<li>Build the bucket. Name the root prim <code>Worker Bucket</code>.</li>
+<li>For visible water, link a flat blue prim inside the opening and name it <code>Water</code>.</li>
+<li>Put <code>WorkerBucket.lsl</code> in the root prim. Optional: put the animations <code>Worker Pump</code>, <code>Worker Crank</code>, <code>Worker Carry Bucket</code> and <code>Worker Pour</code> in the root prim too. The bucket then pumps or cranks at the well, is held in both hands while full and pours at the delivery point. Set next owner to no modify.</li>
+<li>With <strong>Bucket needed</strong> on (3.13.3), workers must wear it to carry water.</li>
+</ol>
+<h5 id="manual-31311-scoreboard-and-treasure-hunt-optional">3.13.11 Scoreboard and treasure hunt (optional)</h5>
+<p><strong>Scoreboard:</strong> a wooden board with the top players.</p>
+<ol>
+<li>Rez one board and 96 small boxes (6 rows of 16). Link them with the board as root.</li>
+<li>Put the textures <code>pw_board_wood</code> and <code>pw_board_chars</code> in the root, then <code>BoardLayout.lsl</code>. It places the letters by itself.</li>
+<li>Put <code>BoardDisplay.lsl</code> and <code>BoardCore.lsl</code> in it.</li>
+<li>Touch it as owner: <strong>Board ON/OFF</strong> (off shows CLOSED), <strong>Admin screen</strong> (shows the Worker admin's pages on the board), <strong>Refresh</strong>.</li>
+</ol>
+<p><strong>Treasure hunt:</strong></p>
+<ol>
+<li>Rez an object in the middle of the hunt area and put <code>HuntServer.lsl</code> in it.</li>
+<li>Touch it: <strong>Settings</strong> (Radius, Spots, Minutes, Find points, No find penalty, AnaVision), <strong>Start</strong>, <strong>Stop</strong>.</li>
+<li>Players join with their Worker HUD (3.8). The No find penalty is 0 (off) unless you set it.</li>
+</ol>
+<h5 id="manual-31311a-feed-trough-optional">3.13.11a Feed trough (optional)</h5>
+<ol>
+<li>Rez the feed trough mesh in the stable and name it <code>Feed trough</code>. Face 1 is the feed; it is hidden when the trough is empty.</li>
+<li>Put <code>FeedTrough.lsl</code> in it. Optional: a notecard <code>Feed lines</code> with the pony's thank-you lines, the sounds <code>pw_feed_fill</code> and <code>pw_munch</code>, and the animation <code>Pony Eat</code> (the pony is asked once if the trough may animate her).</li>
+</ol>
+<h5 id="manual-31311b-snow-stations-optional">3.13.11b Snow stations (optional)</h5>
+<p>Meshes and sounds: <code>products/worker/mesh/snow/</code> and <code>products/worker/sounds/</code> (<code>pw_snow_shovel</code>, <code>pw_snow_drop</code>, <code>pw_bells</code>).</p>
+<p><strong>Job types first (Worker admin, 3.13.4):</strong></p>
+<ul>
+<li><code>Snow road</code>: job <strong>DIG</strong>, tool <code>Worker Snow Plough</code>, no animation, seconds = the time for the whole road (for example <code>180</code>), finds for example <code>snow 90 0, lost mitten 8 2, old coin 2 10</code>.</li>
+<li><code>Roof snow</code> (or <code>Yard snow</code>): job <strong>DIG</strong>, tool <code>Worker Snow Shovel</code>, animation <code>Worker Dig</code>, seconds <code>10</code>, finds as you like.</li>
+<li>No cooldown on these types: the snow itself comes back.</li>
+</ul>
+<p><strong>Snow road:</strong></p>
+<ol>
+<li>Rez a Snow pole. It is the root and the start post.</li>
+<li>Rez Snow road meshes along the road and name each <code>snow</code>. Lay them end to end; each is 8 m. Optional: Snow bank meshes beside them, named <code>bank</code> (link them in the same order as the road pieces).</li>
+<li>Link everything with the Snow pole last selected (it must be the root).</li>
+<li>Put <code>StationCore.lsl</code> and <code>SnowRoad.lsl</code> in the root. Optional: the sounds <code>pw_snow_drop</code> and <code>pw_bells</code>.</li>
+<li>Optional: Description of the root <code>snowfall 60</code> (minutes until it snows again after a clear road).</li>
+<li>Touch it as owner: <strong>Job type</strong> &gt; <code>Snow road</code>.</li>
+</ol>
+<p><strong>Snow cover (roof or yard):</strong></p>
+<ol>
+<li>Rez a Snow pole (or any small prim) as the root, near the middle of the roof or yard.</li>
+<li>Rez Snow cover meshes over the yard, or Snow roof meshes (with icicles on the front edge) over a roof (each 4 x 4 m), turn and scale them to fit, and name each <code>snow</code>. Link them with the root last selected.</li>
+<li>Put <code>StationCore.lsl</code>, <code>StationWork.lsl</code> and <code>SnowCover.lsl</code> in the root, plus the animation <code>Worker Dig</code> and the sounds <code>pw_snow_shovel</code> (first sound: it loops while working) and <code>pw_snow_drop</code>.</li>
+<li>Optional: Description <code>snowfall 60</code>.</li>
+<li>Touch it as owner: <strong>Job type</strong> &gt; <code>Roof snow</code>.</li>
+</ol>
+<p><strong>Winter Services (optional, 20 Dec 2026, not tested in SL):</strong></p>
+<ol>
+<li>Second start post: link one more Snow pole at the far end of the road and name it <code>start</code>. Work here and the 6 m start distance count from the nearest post. The road must stay one linkset, and a start post at most about 90 m from the root.</li>
+</ol>
+<p>Every player needs the newest <code>PlayerHUD</code> in her Worker HUD (or Gimp HUD): the road asks the HUD before anyone starts or joins, and an old HUD does not answer.</p>
+<ol>
+<li>Winter pay: put <code>WinterPay.lsl</code> in the root of the Snow road (and of a Yard or Roof snow station) and add <code>pay sections</code> to its description. Put <code>ServerWinter.lsl</code> in the Server. The rates are in a notecard <code>Winter rates</code> in the Server (sample): <code>plough</code>, <code>shovel</code> and <code>grit</code> in PC per stretch or patch, and <code>split = each</code> (everyone gets the rate) or <code>split = share</code> (the team shares it). Without the notecard every rate is 1 PC, split each. These are placeholders until the owner decides.</li>
+<li>Weather, gritting, routes and reports: put <code>RoadWinter.lsl</code> in the root of the Snow road. Description words: <code>treat 60</code> (minutes a gritted road stays free of ice), <code>permit</code> (only a worker with a Snow route, or the owner, starts a team), <code>crew 2</code> and <code>solo 5</code> (a team needs 2 members before its cart clears snow; after 5 minutes one is enough), <code>barriers</code> (child prims named <code>barrier</code> or <code>road_closed</code> show during a storm or while a permit team works; add <code>solid</code> to make them block). Anyone who touches a barrier opens it for 2 minutes; a closure ends by itself after 30 minutes.</li>
+<li>Winter weather: a small object with <code>WinterWeather.lsl</code>. The owner's touch menu sets Frost, Thaw, Calm, Storm now or Auto (it changes every 5 minutes).</li>
+<li>Winter map: a flat box (X width, Z height) with a picture of the region on its front, and small prims named <code>marker</code> or <code>map_pin</code> linked to it (one per road, at most 12). Put <code>WinterMap.lsl</code> in the root.</li>
+<li>Gritter: the newest <code>CartGritter.lsl</code> tells the roads where sand falls. The gritter must be made by the same creator as the road.</li>
+<li>Cart lights: use the winter lights kit and its one controller <code>CartAmberPair</code> (see <code>products/worker/mesh/winter-lights/README.md</code>).</li>
+<li>Snow routes: the Dom HUD main menu has <strong>Snow route</strong> for the chosen Sub: choose a road and a deadline (30 min, 1 hour, 2 hours or none), or <strong>No route</strong>. A missed deadline gives penalty event 8 (Miss a deadline; set it in the Worker admin) and opens the road again.</li>
+</ol>
+<p><strong>Tools:</strong> upload <code>Worker Snow Shovel</code> and <code>Worker Snow Plough</code> with exactly these names (the stations check the name and the creator), and sell or give them in the Workshop.</p>
+<h5 id="manual-31312-atm-optional-needs-ponifia">3.13.12 ATM (optional, needs Ponifia)</h5>
+<p><strong>What it is:</strong> a bank machine. Players put goods and PingleCoin into Ponifia, the bank on the web, and see their balance there. Taking things out is not built yet. You need your own Ponifia licence. With <code>PonifiaBridge</code> in the Server, the PingleCoin buyers pay at the Workshop also go into your own Ponifia account as pinglecoin.</p>
+<ol>
+<li>In the Server, make a new script named <code>PonifiaBridge</code>, paste <code>PonifiaBridge.lsl</code>, replace <code>PASTE_LICENSE_HERE</code> in <code>LICENCE</code> with your licence key, save, and set the script to no modify. Never put the key in a notecard or share it. Add <code>ServerATM.lsl</code> too.</li>
+<li>Put a notecard <code>PonifiaConfig</code> in the Server: a daily <code>cap</code>, one <code>resource</code> line for each Ponifia resource, and one <code>map</code> line for each item that may go in. Example:</li>
+</ol>
+<pre><code>
+cap = 100
+resource golden nugget = &lt;UUID from the Ponifia owner&gt;
+map gold nugget = golden nugget 1
+map gemstone = emerald,ruby,sapphire 1
+</code></pre>
+<p>Coins need no map line: a <code>Pingle Coin 5</code> goes in as 5 pinglecoin.</p>
+<ol>
+<li>Rez an object in the same region, name it <code>ATM</code> and put <code>AtmCore.lsl</code> in it.</li>
+</ol>
+<p><strong>Use it:</strong> rez a coin or an item within 10 m of the ATM, touch it and press <strong>Bank</strong>. When Ponifia says yes, the object removes itself. You cannot bank while you have debt. Touch the ATM and press <strong>Balance</strong> to see what you have.</p>
+<h5 id="manual-31313-updating-from-the-masterbox">3.13.13 Updating from the Masterbox</h5>
+<p><strong>What it is:</strong> your Masterbox holds the newest scripts, items and tools. It updates everything rezzed in the region, so you do not update each object by hand. Worn HUDs are not reached; update them as before.</p>
+<ol>
+<li>Every rezzed part needs <code>StationUpdateClient</code> once: the stations, Server, Workshop, ATM, Scoreboard and Feed trough. Pingle.cmd option 3 adds it.</li>
+<li>In the Masterbox, <code>StationUpdater</code> must be running (Pingle.cmd option 4 sets it).</li>
+<li>Put the newest copy of each item and tool in the Masterbox (for example <code>carrot</code> or <code>Worker Shovel</code>, with the newest <code>WorkerItem</code> inside).</li>
+<li>Rez the Masterbox in the region and touch it: <strong>Find</strong>, then <strong>Update</strong> (scripts) or <strong>Stock</strong> (items and tools).</li>
+</ol>
+<p><strong>Update</strong> replaces only scripts a part already has. It never touches <code>PonifiaBridge</code>, so your licence stays. <strong>Stock</strong> replaces only items a part already has: the part removes its old copy first, then gets the new one.</p>
+<h4 id="manual-314-problems-and-answers">3.14 Problems and answers</h4>
+<div class="scroll"><table><thead><tr><th scope="col">Problem</th><th scope="col">What to do</th></tr></thead><tbody>
+<tr><td>The HUD does not answer</td><td>Be in the same region as the Server. The HUD asks again by itself every 10 seconds.</td></tr>
+<tr><td><code>OLD_HUD Get a new Worker HUD</code></td><td>Your HUD is too old. Ask the game owner for a new one.</td></tr>
+<tr><td>&quot;Wear the ... first&quot;</td><td>Wear the tool the station needs (<strong>Tools</strong> on your HUD).</td></tr>
+<tr><td>&quot;Job failed&quot;</td><td>You walked away or took the tool off. Stay close with the tool on.</td></tr>
+<tr><td><code>NO_DELIVERY_HERE</code></td><td>Check in <strong>Progress</strong> where to deliver. Get water again if 10 minutes have passed.</td></tr>
+<tr><td><code>TOO_SOON</code></td><td>Wait a few seconds and touch again.</td></tr>
+<tr><td>&quot;Texture not copiable&quot;</td><td>The game owner must set the HUD's textures to next owner copy.</td></tr>
+<tr><td>I cannot take my HUD off</td><td>Your Dom has locked it. Ask for <strong>Unlock</strong>, or log in without RLV (that counts as running away).</td></tr>
+<tr><td>Nobody in the Ownership list</td><td>Stand within 10 m of the Dom.</td></tr>
+<tr><td>Work here does not find a snow road</td><td>Stand within 6 m of a start post, use the current PlayerHUD and keep the second start post within about 90 m of the root.</td></tr>
+<tr><td>Winter pay is delayed</td><td>Keep the station and Server in place; queued work retries. Report persistent missing payment to the owner.</td></tr>
+<tr><td>A new server has no players</td><td>Players are kept in the server box. Always update scripts in the same box.</td></tr>
+</tbody></table></div>
+<h4 id="manual-315-what-is-tested-in-second-life">3.15 What is tested in Second Life</h4>
+<p>Three levels: <strong>built</strong> (the code exists), <strong>sandbox</strong> (checked by an automatic test), <strong>tested in SL</strong>. Only the last one counts as working. Updated 20 Dec 2026; the latest is always in STATUS.md.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Part</th><th scope="col">Tested in SL</th></tr></thead><tbody>
+<tr><td>Server, register, debt</td><td>Yes (older version, 29 Nov to 10 Dec)</td></tr>
+<tr><td>Worker admin: job types, stations, points, penalties</td><td>Yes</td></tr>
+<tr><td>Worker admin: water routes and workers</td><td>No</td></tr>
+<tr><td>Dig station, right and wrong tool, walking away</td><td>Yes (10 Dec)</td></tr>
+<tr><td>Mine and harvest</td><td>Yes (10–14 Dec); fishing still needs SL verification</td></tr>
+<tr><td>Items from a station into inventory</td><td>Yes (6 Dec)</td></tr>
+<tr><td>Selling items and receiving coins</td><td>Yes (14–20 Dec); individual payment and large-transaction cases still need checks</td></tr>
+<tr><td>Workshop: owner menu, list and general buying/selling</td><td>Yes (owner, 20 Dec); individual transaction variants still need checks</td></tr>
+<tr><td>Worker HUD: finds the server, registers</td><td>Yes</td></tr>
+<tr><td>Dom HUD: Ownership, Lock, Unlock, Release, Set debt, Pingle, panel</td><td>Yes (10 and 12 Dec)</td></tr>
+<tr><td>Dom HUD: Quota, Share, Handlers, Log, Assess, Take back</td><td>No</td></tr>
+<tr><td>Role names</td><td>No</td></tr>
+<tr><td>Wildcard</td><td>No</td></tr>
+<tr><td>Water and bucket</td><td>Older version only (29 Nov)</td></tr>
+<tr><td>Scoreboard</td><td>Yes (1 Dec)</td></tr>
+<tr><td>Treasure hunt</td><td>No</td></tr>
+<tr><td>ATM and Ponifia</td><td>Yes (owner, 20 Dec; carrot deposit 17 Dec); withdrawals are not built, high-volume transactions unverified</td></tr>
+<tr><td>Crate, Feed trough, selling only at the Workshop</td><td>No (13 Dec)</td></tr>
+<tr><td>Snow road and Snow cover</td><td>Yes (18 Dec: Yard snow and Snow road with a cart)</td></tr>
+<tr><td>Winter Services: two start posts, winter pay, weather, ice and gritting, Snow routes, Winter map</td><td>No (20 Dec, sandbox only)</td></tr>
+<tr><td>Masterbox Stock</td><td>Yes (18 Dec); replacing scripts with Update still needs verification</td></tr>
+<tr><td>Owner's items on the ground, Dom in Progress</td><td>Needs separate confirmation</td></tr>
+</tbody></table></div>
+<hr></article></div></section>
 <section id="status" hidden><div class="eyebrow">Last reviewed 20 Dec 2026</div><h2>What works in Second Life?</h2>
 <p class="lead">These are reports from play in Second Life. A sandbox check tests scripts in a simulator. A model preview shows how an object looks.</p>
 <div class="grid">
@@ -437,7 +1031,7 @@ nav summary{list-style-type:none}.brand svg{flex-shrink:0}
 </div>
 <div class="grid"><div class="note"><span class="pill d">Built</span><h3>Ready for review</h3><ul id="working"></ul></div><div class="note"><span class="pill o">Needs confirmation</span><h3>Next in-world checks</h3><ul id="next"></ul></div>
 <div class="note"><span class="pill i">Planned</span><h3>Still to design or build</h3><p>Withdrawing goods from Ponifia and restoring grip on individual icy road sections need more work.</p><a class="link" href="#build">View build list →</a></div></div>
-<details class="note"><summary>In-world test history</summary><ul id="tested"></ul></details>
+<div class="note"><h3>Winter Services review · 20 Dec</h3><p>Far-end Work here, queued winter pay retry and per-player HUD checks are implemented and covered by regression tests. The recorded suite passed 159 tests. The review found further edge cases that need confirmation: interrupted payments, crew members leaving the cart, rapid gritting and reset of a partly cleared road. Routine script activity was reduced in code; actual region script time still needs measurement. Winter Services is not yet verified in Second Life.</p><a class="link" href="#manual/37a-clearing-snow-winter-jobs">Read the winter manual</a></div><details class="note"><summary>In-world test history</summary><ul id="tested"></ul></details>
 <details class="note"><summary>Issues and fixes to verify</summary><div class="scroll"><table class="stack"><thead><tr><th>Found</th><th>What</th><th>State</th></tr></thead><tbody id="findings"></tbody></table></div></details></section><section id="decisions" hidden>
 <h2>Decided and open</h2>
 <p class="lead">What the owner has decided, what is still open, and what must be checked in SL.</p>
@@ -710,7 +1304,7 @@ function show(){
  for(const s of views)s.hidden=s.id!==v;
  for(const a of menu.querySelectorAll('a')){if(a.hash==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  if(v==='gallery'){cat.value=Object.hasOwn(groups,filter)?filter:'';search.value='';showCards()}
- if(hash==='play')$('#play').scrollIntoView();else window.scrollTo(0,0);
+ if(hash==='play')$('#play').scrollIntoView();else if(v==='manual'&&filter){const target=document.getElementById('manual-'+filter);if(target)target.scrollIntoView();else window.scrollTo(0,0)}else window.scrollTo(0,0);
  closeNav()
 }
 window.addEventListener('hashchange',show);show();
