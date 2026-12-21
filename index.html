@@ -433,6 +433,7 @@ nav summary{list-style-type:none}.brand svg{flex-shrink:0}
 <li><strong>Setup and updates</strong> · The test-pack builder is ready for a first run in Aurora. The prepared objects still need a Second Life setup and play check.</li>
 <li><strong>Winter and payments</strong> · Verify road progress, refunds and payment recovery. Measure Land Impact and script use in the region.</li>
 <li><strong>Gold and jobs</strong> · The Gilded Shaft, Daily jobs and Dom orders passed in the sandbox. Privileges still need a purchase flow.</li>
+<li><strong>Worker quality checks</strong> · The sandbox covered shared stations, restarts, role changes, purchases, feed deliveries and 200 winter deadlines. A separate test used 500 simulated accounts and retried unanswered requests. This does not measure region capacity in Second Life.</li>
 <li><strong>More work and group play</strong> · Weather, grass growth, bale pressing, the Goods Lift, a six-space Hay Store and team hunts have sandbox coverage. Cart deliveries and the mower are still planned. Play the new features in Second Life before release.</li>
 </ol></div>
 <div id="buildSteps"></div>
@@ -483,7 +484,7 @@ nav summary{list-style-type:none}.brand svg{flex-shrink:0}
 </tr>
 <tr class="odd">
 <td><strong>Feed trough</strong></td>
-<td>Place the prepared <strong>Feed trough</strong> in the stable. Players can fill it with carrots and apples.</td>
+<td>Place the prepared <strong>Feed trough</strong> in the stable. Players can fill it with carrots and apples. Use the matching <strong>Server</strong>, stations, HUDs and goods from the same release. Update the <strong>Feed trough</strong> before handing out new food.</td>
 </tr>
 <tr class="even">
 <td><strong>Treasure hunt</strong></td>
@@ -551,7 +552,7 @@ nav summary{list-style-type:none}.brand svg{flex-shrink:0}
 <ol type="1">
 <li>Pause winter jobs and wait for outstanding payments to finish.</li>
 <li>Place the matching <strong>Masterbox</strong> in the same region under the same owner as the game objects. Touch it and choose <strong>Find</strong>. Check that it finds the prepared objects you intend to update.</li>
-<li>Choose <strong>Update</strong> to refresh compatible rezzed objects. Choose <strong>Stock</strong> to refresh existing goods, coins and tools.</li>
+<li>Choose <strong>Update</strong> to refresh compatible rezzed objects. Choose <strong>Stock</strong> to refresh existing goods, coins and tools. If stocking stops, choose <strong>Find</strong> again and then <strong>Stock</strong>. If an update stops, check the versions and repeat <strong>Update</strong>.</li>
 <li>Give players the new <strong>Worker HUD</strong> and Doms the new <strong>Dom HUD</strong> when the release calls for it. They wear the new copy from Inventory.</li>
 </ol>
 <p>The Masterbox expects prepared objects. If <strong>Find</strong> misses one, ask the maintainer for a compatible version. Keep the original <strong>Server</strong> in place and ask for an update that preserves its data. Keep the original Ponifia setup there as well. If a winter payment is held, save its request ID and ask the maintainer to check which coins were sent before retrying.</p>
@@ -605,7 +606,7 @@ nav summary{list-style-type:none}.brand svg{flex-shrink:0}
 <ul>
 <li><strong>Crate</strong> · Wear it. Put a find on the ground nearby and press <strong>Crate</strong> on the find. The crate holds up to ten goods. Walk to the <strong>Workshop</strong> and press <strong>Unload</strong> on the crate to sell the load. <strong>Contents</strong> lists the goods. <strong>Dump</strong> asks you to confirm before discarding the load and releasing the carrying limits.</li>
 <li><strong>Water</strong> · Wear a <strong>Worker Bucket</strong> if the route needs one. Touch the source and wait at least five seconds. Touch the delivery point within ten minutes to earn the reward. When the route goes to a <strong>Grass field</strong>, touch <strong>Water inlet</strong> on the field.</li>
-<li><strong>Feed a pony</strong> · Put a carrot or an apple on the ground for the pony to touch. You can also wear the food and press <strong>Feed</strong> on the HUD. To fill a <strong>Feed trough</strong>, put the food on the ground beside it and press <strong>Feed trough</strong> on the food.</li>
+<li><strong>Feed a pony</strong> · Put a carrot or an apple on the ground for the pony to touch. You can also wear the food and press <strong>Feed</strong> on the HUD. To fill a <strong>Feed trough</strong>, put the food on the ground beside it and press <strong>Feed trough</strong> on the food. Wait for confirmation. If delivery is unconfirmed, leave the food in place and touch it again.</li>
 </ul>
 <span class="manual-anchor" id="manual-37a-clearing-snow-winter-jobs"></span><h4 id="manual-clear-snow-and-grit-roads">Clear snow and grit roads</h4>
 <div class="scroll"><table class="stack">
@@ -636,7 +637,7 @@ nav summary{list-style-type:none}.brand svg{flex-shrink:0}
 </table>
 </div><p>On an assigned road, a player with a <strong>Snow route</strong> can start the team. Other players can join. Where winter pay is enabled, eligible work earns PingleCoin per stretch or patch and payments may arrive later. For other roads, finish the whole road within the time limit to earn the job reward. Touch a barrier to open it temporarily. On a <strong>Winter map</strong>, touch a road marker for its status.</p>
 <p>If payment is delayed, leave the station in place and tell the game owner where and when you worked.</p>
-<h4 id="manual-make-a-hay-bale">Make a hay bale</h4><ol><li>Wear the <strong>Hay Basket</strong> and harvest at the <strong>Grass field</strong>.</li><li>Put a bundle on the ground near you, touch it and choose <strong>Hay Basket</strong>. Touch the basket to check the count.</li><li>At <strong>10/10</strong>, touch <strong>Hay Press</strong> while wearing the basket. Accept the offer. If you are playing as the game owner, the bale appears beside the press.</li><li>Stand beside your bale within 3 m of <strong>Goods Lift - Skybox</strong>. If the bale is in your inventory, place it on the platform. Touch the bale and choose <strong>Goods Lift</strong>.</li><li>After delivery, stand by your bale at <strong>Goods Lift - Stable</strong>. Touch it and choose <strong>Store hay</strong> to move it onto the <strong>Hay Store</strong>. To carry it away instead, right-click and choose <strong>Take</strong>.</li><li>Touch the <strong>Hay Store</strong> to count the bales. Right-click one of your bales and choose <strong>Take</strong> to collect it. If all six spaces are full, your new bale stays on the lift until you take it or try again.</li></ol>
+<h4 id="manual-make-a-hay-bale">Make a hay bale</h4><ol><li>Wear the <strong>Hay Basket</strong> and harvest at the <strong>Grass field</strong>.</li><li>Put a bundle on the ground near you, touch it and choose <strong>Hay Basket</strong>. Touch the basket to check the count.</li><li>At <strong>10/10</strong>, touch <strong>Hay Press</strong> while wearing the basket. Accept the offer. If you are playing as the game owner, the bale appears beside the press.</li><li>Stand beside your bale within 3 m of <strong>Goods Lift - Skybox</strong>. If the bale is in your inventory, place it on the platform. Touch the bale and choose <strong>Goods Lift</strong>.</li><li>After delivery, stand by your bale at <strong>Goods Lift - Stable</strong>. Touch it and choose <strong>Store hay</strong> to move it onto the <strong>Hay Store</strong>. To carry it away instead, right-click and choose <strong>Take</strong>.</li><li>Touch the <strong>Hay Store</strong> to count the bales. Right-click one of your bales and choose <strong>Take</strong> to collect it. If all six spaces are full, your new bale stays on the lift until you take it or try again. If a bale has moved out of place, its owner must use <strong>Take</strong> before anyone can store another bale.</li></ol><p><strong>Missing bale?</strong> Check Inventory and the ground first. If the bale is missing, keep the <strong>Hay Basket</strong> on, stand by the <strong>Hay Press</strong> and touch it again. Choose <strong>Retry offer</strong> once. This uses no extra bundles. If both offers arrive, place only one bale. If neither arrives, contact the press owner.</p>
 <span class="manual-anchor" id="manual-38-treasure-hunt"></span><h4 id="manual-join-a-treasure-hunt">Join a treasure hunt</h4>
 <ol type="1">
 <li>Wear a <strong>Worker Shovel</strong>. Press <strong>Hunt</strong> → <strong>Join</strong> before the organiser starts the round. For paired finds, a sighted helper may choose <strong>Join as guide</strong>.</li>
