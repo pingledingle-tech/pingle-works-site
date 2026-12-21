@@ -433,7 +433,7 @@ nav summary{list-style-type:none}.brand svg{flex-shrink:0}
 <li><strong>Setup and updates</strong> · Complete the ready-to-rez objects and test first setup and updates in Second Life.</li>
 <li><strong>Winter and payments</strong> · Verify road progress, refunds and payment recovery. Measure Land Impact and script use in the region.</li>
 <li><strong>Gold and jobs</strong> · Build The Gilded Shaft, then daily jobs, Dom orders and privileges.</li>
-<li><strong>More work and group play</strong> · Add farming and weather controls, cart deliveries and team hunts. Test each with players before release.</li>
+<li><strong>More work and group play</strong> · Weather, grass growth and team hunts passed in the sandbox. Hay processing and cart deliveries are still planned. Play the new features in Second Life before release.</li>
 </ol></div>
 <div id="buildSteps"></div>
 </section>
@@ -487,7 +487,11 @@ nav summary{list-style-type:none}.brand svg{flex-shrink:0}
 </tr>
 <tr class="even">
 <td><strong>Treasure hunt</strong></td>
-<td>Place the prepared hunt object in the middle of the search area. Touch it, choose <strong>Settings</strong> and set the size, time and reward. Choose <strong>Start</strong> when players are ready. Leave <strong>No find penalty</strong> at <strong>0</strong> if you want a round without penalties.</td>
+<td>Place the prepared hunt object in the middle of the search area. Touch it and open <strong>Settings</strong> to set the size, time and reward. Set <strong>Team spots</strong> to add finds for two players. Choose <strong>None</strong> under <strong>No find penalty</strong> for a round without penalties. Choose <strong>Start</strong> when players are ready.</td>
+</tr>
+<tr>
+<td><strong>Grass field</strong></td>
+<td>Place the prepared field and choose its harvest job. The supplied <strong>Grass settings</strong> control growth time and when the field is ready. A <strong>Winter weather</strong> object can water it with rain.</td>
 </tr>
 <tr class="odd">
 <td><strong>Scoreboard</strong></td>
@@ -517,6 +521,7 @@ nav summary{list-style-type:none}.brand svg{flex-shrink:0}
 <li>If you enable pay per stretch or patch, use the supplied <strong>Winter rates</strong> notecard to set pay for ploughing, shovelling and gritting. Choose whether each worker gets the rate or the crew shares it. The sample rates are for setup.</li>
 <li>If you enable assigned roads, set the missed-deadline penalty in <strong>Worker admin</strong>. A Dom can use <strong>Snow route</strong> on the <strong>Dom HUD</strong> to assign a road and choose a deadline.</li>
 </ol>
+<p>Touch <strong>Winter weather</strong> to set <strong>Seasons</strong> or <strong>Duration</strong>, then choose the weather you want. <strong>Auto</strong> resumes seasonal weather. Rain can water grass even when you have no visible rain effect.</p>
 <h4 id="manual-set-access-and-prices">Set access and prices</h4>
 <ul>
 <li><strong>Other admins</strong> · Use the supplied <strong>Admins</strong> notecard in the <strong>Server</strong>, one avatar UUID per line, up to 10. Give each listed person a <strong>Worker admin</strong>. Remove the line to revoke access.</li>
@@ -616,11 +621,11 @@ nav summary{list-style-type:none}.brand svg{flex-shrink:0}
 <p>If payment is delayed, leave the station in place and tell the game owner where and when you worked.</p>
 <span class="manual-anchor" id="manual-38-treasure-hunt"></span><h4 id="manual-join-a-treasure-hunt">Join a treasure hunt</h4>
 <ol type="1">
-<li>Press <strong>Hunt</strong> → <strong>Join</strong> before the organiser starts the round.</li>
+<li>Wear a <strong>Worker Shovel</strong>. Press <strong>Hunt</strong> → <strong>Join</strong> before the organiser starts the round. For paired finds, a sighted helper may choose <strong>Join as guide</strong>.</li>
 <li>Use the HUD radar to look for a spot. With RLV enabled, your view changes from red through yellow to green as you get close. The radar can sometimes briefly mislead you.</li>
 <li>Press <strong>Hunt</strong> → <strong>Dig</strong> or touch the radar when you reach the spot. <strong>Leave</strong> takes you out of the round and releases the vision effect.</li>
 </ol>
-<p>A find can pay points and coins. The organiser decides whether finishing without a find adds debt.</p>
+<p>If a find needs two people, stay close and have the other player press <strong>Dig</strong> or the guide press <strong>Guide here</strong> when prompted. Both earn the full reward. The organiser can choose no penalty, debt or a roleplay penalty card for a round without a find.</p>
 <span class="manual-anchor" id="manual-310-penalties"></span><span class="manual-anchor" id="manual-310a-the-wildcard"></span><span class="manual-anchor" id="manual-311-being-owned-the-sub"></span><span class="manual-anchor" id="manual-312-the-dom-hud"></span><h4 id="manual-play-with-a-dom">Play with a Dom</h4>
 <p>On the <strong>Worker HUD</strong>, choose <strong>Ownership</strong> while within 10 m of your Dom. Choose their name. They can open <strong>Ownership</strong> on the <strong>Dom HUD</strong> and accept or decline.</p>
 <ul>
